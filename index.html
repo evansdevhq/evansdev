@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Evansdev — Web Developer & School Portals | Business Website</title>
+<meta name="description" content="Evansdev builds professional business websites and school results portals with Admin, Teacher and Student dashboards. 24+ school portals delivered." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6f9; --bg2:#eaf0f7; --surface:#ffffff; --surface2:#eef3f9;
+  --ink:#0c1a2e; --ink2:#31445e; --muted:#5d718c; --line:#dce5ef;
+  --navy:#0a1f3d; --navy2:#0e2c55;
+  --blue:#1763e6; --blue-dark:#0f4fc0; --blue-soft:#e3edff;
+  --orange:#ff6b1a; --orange-soft:#ffede2;
+  --green:#0a9d62; --green-soft:#dcf5e9;
+  --gold:#e9a100; --gold-soft:#fdf0cd;
+  --radius:18px; --radius-s:12px;
+  --shadow:0 18px 40px rgba(10,31,61,.12);
+  --shadow-s:0 8px 22px rgba(10,31,61,.09);
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#081120; --bg2:#0a1830; --surface:#0f1e38; --surface2:#132742;
+    --ink:#edf3fb; --ink2:#c3d2e6; --muted:#93a7c2; --line:#22385c;
+    --navy:#0a1f3d; --navy2:#12305e;
+    --blue:#5b93ff; --blue-dark:#8ab2ff; --blue-soft:#16294d;
+    --orange:#ff8a4a; --orange-soft:#3a2415;
+    --green:#2fce8d; --green-soft:#123527;
+    --gold:#ffc233; --gold-soft:#3a2f10;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+    --shadow-s:0 8px 22px rgba(0,0,0,.35);
+  }
+}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:var(--bottom-pad);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Sora",sans-serif;line-height:1.14;margin:0;color:var(--ink);letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--blue)}
+img{max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font-weight:800;font-size:.97rem;cursor:pointer;text-decoration:none;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(23,99,230,.32)}
+.btn-blue:hover{background:var(--blue-dark)}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(255,107,26,.3)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-wa{background:#1faa55;color:#fff}
+.btn-sm{min-height:42px;padding:9px 17px;font-size:.9rem}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.chip.orange{background:var(--orange-soft);color:var(--orange)}
+.chip.green{background:var(--green-soft);color:var(--green)}
+.section{padding:74px 0}
+.section-head{max-width:680px;margin-bottom:36px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin:14px 0 10px}
+.section-head p{color:var(--muted);font-size:1.05rem}
+.reveal{opacity:1;transform:none}
+.reveal.in{animation:fadeUp .55s ease both}
+@keyframes fadeUp{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .reveal.in{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Header ---------- */
+header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;height:70px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand-mark{width:44px;height:44px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:1.05rem;position:relative;overflow:hidden}
+.brand-mark::after{content:"";position:absolute;right:-8px;bottom:-8px;width:20px;height:20px;border-radius:50%;background:var(--orange)}
+.brand b{font-family:"Sora";font-size:1.02rem;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main button{background:none;border:0;font:inherit;font-weight:700;font-size:.94rem;color:var(--ink2);padding:10px 13px;border-radius:999px;cursor:pointer;min-height:44px}
+nav.main button:hover{color:var(--blue);background:var(--surface2)}
+nav.main button.active{color:#fff;background:var(--navy)}
+@media (prefers-color-scheme:dark){nav.main button.active{background:var(--blue);color:#081120}}
+.header-cta{display:flex;gap:9px;margin-left:8px;flex-shrink:0}
+.burger{display:none;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:46px;height:46px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px;transition:.25s}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 20px 18px;background:var(--bg)}
+.mobile-menu.open{display:block}
+.mobile-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;padding:13px 16px;border-radius:12px;margin-bottom:8px;cursor:pointer;min-height:48px}
+.mobile-menu button.active{border-color:var(--blue);color:var(--blue)}
+@media(max-width:920px){nav.main,.header-cta{display:none}.burger{display:flex}}
+.header-in{max-width:1180px}
+.brand-mark{flex-shrink:0}
+
+/* ---------- Pages ---------- */
+.page{display:none}
+.page.active{display:block;animation:pageIn .45s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#eaf1fb}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 300px at 88% -10%,rgba(255,107,26,.28),transparent 65%),
+  radial-gradient(700px 420px at -10% 110%,rgba(23,99,230,.5),transparent 60%),
+  linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%)}
+.hero-grid-bg{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;padding:74px 0 84px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.15rem,5.2vw,3.6rem);font-weight:800}
+.hero h1 .hl{color:#ffb38a}
+.hero h1 .hl2{color:#8ab2ff}
+.type-line{font-family:"JetBrains Mono",monospace;font-size:clamp(.95rem,2vw,1.12rem);color:#bcd2f5;margin:20px 0 6px;min-height:1.7em}
+.type-line .cursor{display:inline-block;width:9px;height:1.1em;background:var(--orange);vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{color:#c3d4ee;font-size:1.08rem;max-width:520px;margin-top:10px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px}
+.hero-proof div b{font-family:"Sora";font-size:1.45rem;color:#fff;display:block;line-height:1}
+.hero-proof div>span{color:#9db4d6;font-size:.82rem;font-weight:700}
+.hero-proof div b span{color:#fff}
+.hero-proof div{border-left:3px solid var(--orange);padding-left:12px}
+.hero-anim{animation:heroUp .8s ease both}
+.hero-anim.d1{animation-delay:.12s}.hero-anim.d2{animation-delay:.24s}.hero-anim.d3{animation-delay:.36s}
+@keyframes heroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-anim{animation:none}.type-line .cursor{animation:none}}
+
+/* browser mockup */
+.mock-col{position:relative}
+.browser{background:#0d2147;border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 34px 70px rgba(0,0,0,.45);overflow:hidden;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.browser{animation:none}}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1)}
+.browser-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.browser-bar .url{margin-left:8px;background:rgba(255,255,255,.1);color:#bcd2f5;font-size:.74rem;font-family:"JetBrains Mono",monospace;padding:4px 12px;border-radius:999px;flex:1;white-space:nowrap;overflow:hidden}
+.browser-body{padding:18px}
+.mock-nav{display:flex;gap:6px;margin-bottom:14px}
+.mock-nav span{height:9px;border-radius:5px;background:rgba(255,255,255,.22)}
+.mock-h{height:20px;border-radius:6px;background:linear-gradient(90deg,#fff,#cfe0ff);width:78%;margin-bottom:9px}
+.mock-h2{height:20px;border-radius:6px;background:linear-gradient(90deg,#ff8a4a,#ffc9a3);width:52%;margin-bottom:14px}
+.mock-p{height:9px;border-radius:5px;background:rgba(255,255,255,.28);margin-bottom:7px}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mock-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px}
+.mock-card b{color:#fff;font-family:"Sora";font-size:.95rem;display:block}
+.mock-card span{color:#9db4d6;font-size:.68rem;font-weight:700}
+.mock-card .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}
+.mock-card .bar i{display:block;height:100%;border-radius:4px;background:var(--orange);width:0;transition:width 1.4s ease .4s}
+.mock-card .bar i.b2{background:#5b93ff}.mock-card .bar i.b3{background:#2fce8d}
+.float-tag{position:absolute;z-index:5;background:#fff;color:var(--navy);border-radius:14px;box-shadow:0 16px 34px rgba(0,0,0,.3);padding:11px 15px;display:flex;gap:10px;align-items:center;font-weight:800;font-size:.85rem;line-height:1.25}
+.float-tag small{display:block;color:#5d718c;font-weight:700;font-size:.72rem}
+.float-tag .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.tag-a{top:-16px;right:6px;animation:floaty 6s ease-in-out infinite .6s}
+.tag-b{bottom:-18px;left:-8px;animation:floaty 6.5s ease-in-out infinite 1.1s}
+@media (prefers-reduced-motion:reduce){.float-tag{animation:none}}
+@media(max-width:920px){.hero-in{grid-template-columns:1fr;padding:52px 0 64px}.mock-col{max-width:520px}}
+
+/* marquee */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:13px 0}
+@media (prefers-color-scheme:dark){.marquee{background:#0d2147}}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scrollx 26s linear infinite;font-family:"JetBrains Mono",monospace;font-size:.85rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.marquee-track span{display:flex;align-items:center;gap:44px}
+.marquee-track em{color:var(--orange);font-style:normal}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* ---------- Cards & grids ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:920px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-s);transition:transform .2s ease,border-color .2s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--blue)}
+.svc .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px}
+.svc h3{font-size:1.13rem;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc ul{list-style:none;margin:14px 0 0;padding:0}
+.svc ul li{padding:5px 0 5px 24px;position:relative;font-size:.92rem;color:var(--ink2);font-weight:600}
+.svc ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.svc .go{margin-top:16px;display:inline-flex;font-weight:800;color:var(--blue);background:none;border:0;font:inherit;font-size:.93rem;cursor:pointer;padding:6px 0;min-height:36px}
+.ic-blue{background:var(--blue-soft);color:var(--blue)} .ic-orange{background:var(--orange-soft);color:var(--orange)}
+.ic-green{background:var(--green-soft);color:var(--green)} .ic-gold{background:var(--gold-soft);color:var(--gold)}
+svg.icn{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* stats band */
+.stats-band{background:var(--navy);border-radius:22px;padding:38px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;color:#fff}
+.stats-band div{text-align:center}
+.stats-band b{font-family:"Sora";font-size:clamp(1.7rem,3.4vw,2.4rem);display:block;color:#fff}
+.stats-band div>span{color:#9db4d6;font-weight:700;font-size:.85rem}
+.stats-band b span{color:#fff}
+@media(max-width:720px){.stats-band{grid-template-columns:1fr 1fr}}
+
+/* portal showcase */
+.portal-shell{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.portal-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface2);flex-wrap:wrap}
+.portal-top .dot{width:11px;height:11px;border-radius:50%}
+.portal-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 18px 0}
+.portal-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);font:inherit;font-weight:800;font-size:.9rem;padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.portal-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.portal-tabs button.active{background:var(--blue);color:#081120;border-color:var(--blue)}}
+.portal-pane{display:none;padding:20px 18px 24px}
+.portal-pane.active{display:block;animation:pageIn .35s ease both}
+.pane-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:620px){.pane-grid{grid-template-columns:1fr 1fr}}
+.pane-stat{background:var(--surface2);border-radius:14px;padding:15px}
+.pane-stat b{font-family:"Sora";font-size:1.35rem;display:block}
+.pane-stat span{color:var(--muted);font-size:.8rem;font-weight:700}
+.pane-list{list-style:none;margin:0;padding:0}
+.pane-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line);font-size:.93rem;font-weight:600;color:var(--ink2)}
+.pane-list li:last-child{border-bottom:0}
+.pill{font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);white-space:nowrap}
+.pill.warn{background:var(--gold-soft);color:var(--gold)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:110px;padding-top:8px}
+.chart div{flex:1;background:var(--blue-soft);border-radius:8px 8px 0 0;position:relative;min-height:12px}
+.chart div i{position:absolute;inset:auto 0 0 0;background:var(--blue);border-radius:8px 8px 0 0;display:block}
+.chart-lbl{display:flex;gap:10px}
+.chart-lbl span{flex:1;text-align:center;font-size:.72rem;color:var(--muted);font-weight:700}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:920px){.process{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.process{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+.step .num{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.8rem;color:var(--orange);letter-spacing:.1em}
+.step h3{margin:10px 0 7px;font-size:1.05rem}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* testimonials */
+.testi-viewport{overflow:hidden;border-radius:22px}
+.testi-track{display:flex;transition:transform .5s ease}
+.testi{min-width:100%;background:var(--navy);color:#dbe7fa;padding:42px 38px}
+.testi blockquote{margin:0;font-family:"Sora";font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.45;color:#fff;font-weight:600}
+.testi .who{margin-top:20px;display:flex;align-items:center;gap:13px}
+.testi .who .av{width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:"Sora";font-weight:800}
+.testi .who b{color:#fff;display:block}
+.testi .who span{color:#9db4d6;font-size:.85rem;font-weight:700}
+.testi-nav{display:flex;gap:9px;justify-content:center;margin-top:16px}
+.testi-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.05rem}
+.testi-nav button.on{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.testi-nav button.on{background:var(--blue);color:#081120}}
+
+/* CTA band */
+.cta-band{background:linear-gradient(135deg,var(--orange),#ff8a3d);border-radius:22px;padding:44px 36px;color:#fff;display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.cta-band h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.1rem);max-width:560px}
+.cta-band p{color:#ffe3d1;margin-top:8px;max-width:520px;font-weight:600}
+
+/* page hero (inner pages) */
+.page-hero{background:var(--navy);color:#dbe7fa;position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 90% -20%,rgba(255,107,26,.3),transparent 65%),linear-gradient(160deg,var(--navy),var(--navy2))}
+.page-hero .wrap{position:relative;padding:56px 20px 60px}
+.page-hero h1{color:#fff;font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:800;max-width:720px}
+.page-hero p{margin-top:12px;max-width:620px;font-size:1.05rem;color:#b9cdee}
+.crumb{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:#8ab2ff;margin-bottom:14px;font-weight:700}
+.crumb b{color:#ffb38a}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
+@media(max-width:920px){.about-grid{grid-template-columns:1fr}}
+.profile-card{background:var(--navy);border-radius:22px;padding:30px;color:#dbe7fa;position:sticky;top:92px}
+.profile-card .avatar{width:86px;height:86px;border-radius:24px;background:linear-gradient(135deg,var(--orange),#ffb38a);display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:1.9rem;color:#fff;margin-bottom:18px}
+.profile-card h3{color:#fff;font-size:1.35rem}
+.profile-card .role{color:#ffb38a;font-weight:800;font-size:.88rem;letter-spacing:.05em;text-transform:uppercase}
+.profile-card ul{list-style:none;margin:18px 0 0;padding:0}
+.profile-card li{padding:9px 0;border-top:1px solid rgba(255,255,255,.13);display:flex;justify-content:space-between;gap:14px;font-size:.92rem}
+.profile-card li span{color:#9db4d6;font-weight:700}
+.profile-card li b{color:#fff;text-align:right}
+.skill{margin-bottom:18px}
+.skill .row{display:flex;justify-content:space-between;font-weight:800;font-size:.93rem;margin-bottom:7px}
+.skill .row span:last-child{color:var(--blue);font-family:"JetBrains Mono",monospace}
+.skill .track{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.skill .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#5b93ff);width:0;transition:width 1.2s ease}
+.skill .fill.o{background:linear-gradient(90deg,var(--orange),#ffb38a)}
+.timeline{border-left:3px solid var(--line);margin-left:8px;padding-left:26px;display:grid;gap:26px}
+.timeline .t-item{position:relative}
+.timeline .t-item::before{content:"";position:absolute;left:-35px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--orange);border:3px solid var(--bg)}
+.timeline .yr{font-family:"JetBrains Mono",monospace;color:var(--blue);font-weight:700;font-size:.82rem}
+.timeline h3{font-size:1.05rem;margin:3px 0 5px}
+.timeline p{color:var(--muted);font-size:.94rem;max-width:560px}
+
+/* service detail rows */
+.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:38px 0;border-bottom:1px solid var(--line)}
+.svc-row:last-child{border-bottom:0}
+.svc-row.flip .txt{order:2}
+@media(max-width:820px){.svc-row{grid-template-columns:1fr}.svc-row.flip .txt{order:0}}
+.svc-row h3{font-size:1.45rem;margin:12px 0 9px}
+.svc-row p{color:var(--muted)}
+.checklist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.checklist li{padding-left:28px;position:relative;font-weight:600;color:var(--ink2);font-size:.95rem}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.mini-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-s);padding:22px}
+.mini-panel h4{font-size:.95rem;margin-bottom:12px}
+.price-tag{font-family:"Sora";font-weight:800;font-size:1.25rem;color:var(--blue)}
+.price-tag small{font-family:"Manrope";color:var(--muted);font-weight:700;font-size:.8rem}
+
+/* portfolio */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);font:inherit;font-weight:800;font-size:.9rem;padding:10px 19px;border-radius:999px;cursor:pointer;min-height:44px}
+.filters button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.filters button.active{background:var(--blue);color:#081120;border-color:var(--blue)}}
+.work-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-s)}
+.work-thumb{height:170px;position:relative;display:grid;place-items:center;color:#fff;font-family:"Sora";font-weight:800;font-size:1.05rem;text-align:center;padding:18px}
+.work-thumb small{display:block;font-family:"Manrope";font-weight:700;font-size:.78rem;opacity:.85;margin-top:5px}
+.work-body{padding:20px}
+.work-body h3{font-size:1.05rem;margin-bottom:6px}
+.work-body p{color:var(--muted);font-size:.9rem}
+.work-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.work-tags span{font-size:.72rem;font-weight:800;background:var(--surface2);color:var(--ink2);padding:4px 10px;border-radius:999px}
+.th-navy{background:linear-gradient(140deg,#0a1f3d,#17457f)} .th-blue{background:linear-gradient(140deg,#1763e6,#5b93ff)}
+.th-orange{background:linear-gradient(140deg,#e05307,#ff8a3d)} .th-green{background:linear-gradient(140deg,#067a4a,#1db877)}
+.th-gold{background:linear-gradient(140deg,#a87400,#e9a100)} .th-plum{background:linear-gradient(140deg,#4b2a85,#7a4fd0)}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+@media(max-width:920px){.price-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;box-shadow:var(--shadow-s)}
+.price-card.pop{border:2px solid var(--orange);position:relative}
+.price-card .pop-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-weight:800;font-size:.75rem;padding:5px 14px;border-radius:999px;letter-spacing:.05em}
+.price-card h3{font-size:1.15rem}
+.price-card .amt{font-family:"Sora";font-size:2rem;font-weight:800;margin:12px 0 2px}
+.price-card .amt small{font-size:.85rem;color:var(--muted);font-family:"Manrope";font-weight:700}
+.price-card .desc{color:var(--muted);font-size:.92rem}
+.price-card ul{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:9px;flex:1}
+.price-card ul li{padding-left:26px;position:relative;font-size:.93rem;font-weight:600;color:var(--ink2)}
+.price-card ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.price-card ul li.no{color:var(--muted)}
+.price-card ul li.no::before{content:"—";color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:.93rem}
+table.cmp th,table.cmp td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+table.cmp th{background:var(--surface2);font-family:"Sora";font-size:.88rem}
+table.cmp tr:last-child td{border-bottom:0}
+@media(max-width:620px){
+  table.cmp thead{display:none}
+  table.cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.cmp td{display:flex;justify-content:space-between;gap:16px;border-bottom:0;padding:7px 16px}
+  table.cmp td::before{content:attr(data-l);font-weight:800;color:var(--muted);font-size:.82rem}
+}
+
+/* estimator */
+.est{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+.est label{font-weight:800;font-size:.9rem;display:block;margin:18px 0 9px}
+.est label:first-child{margin-top:0}
+.opt-row{display:flex;gap:9px;flex-wrap:wrap}
+.opt-row button{border:1px solid var(--line);background:var(--bg);color:var(--ink2);font:inherit;font-weight:700;font-size:.9rem;padding:10px 16px;border-radius:12px;cursor:pointer;min-height:44px}
+.opt-row button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.est-out{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin-top:24px}
+.est-out .amt{font-family:"Sora";font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;color:#ffb38a}
+.est-out p{color:#b9cdee;font-size:.9rem;margin-top:5px}
+
+/* faq */
+.faq{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:11px;overflow:hidden}
+.faq summary{cursor:pointer;font-weight:800;padding:17px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:52px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.3rem;color:var(--blue);font-weight:800}
+.faq[open ] summary::after{content:"–"}
+.faq .faq-body{padding:0 20px 18px;color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}
+@media(max-width:920px){.contact-grid{grid-template-columns:1fr}}
+.c-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:15px;align-items:flex-start;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.c-card .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;flex-shrink:0}
+.c-card h3{font-size:1rem;margin-bottom:2px}
+.c-card p{color:var(--muted);font-size:.9rem}
+.c-card a{font-weight:800;text-decoration:none;word-break:break-all}
+form.quote{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+form.quote label{font-weight:800;font-size:.9rem;display:block;margin:16px 0 7px}
+form.quote label:first-child{margin-top:0}
+form.quote input,form.quote select,form.quote textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--bg);color:var(--ink);min-height:48px}
+form.quote textarea{min-height:110px;resize:vertical}
+form.quote input:focus,form.quote select:focus,form.quote textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.form-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}
+.form-note{color:var(--muted);font-size:.85rem;margin-top:13px}
+
+/* footer */
+footer.site{background:var(--navy);color:#b9cdee;margin-top:0}
+.footer-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding:54px 0 36px}
+@media(max-width:920px){.footer-in{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-in{grid-template-columns:1fr}}
+footer.site h4{color:#fff;font-size:.98rem;margin-bottom:14px}
+footer.site p{font-size:.92rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer.site ul button{background:none;border:0;color:#b9cdee;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;padding:6px 0;text-align:left;min-height:36px}
+footer.site ul button:hover,footer.site a:hover{color:#ffb38a}
+footer.site a{color:#b9cdee;text-decoration:none;font-weight:600;font-size:.92rem}
+.footer-brand b{font-family:"Sora";color:#fff;font-size:1.25rem;display:block;margin-bottom:8px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 calc(18px + var(--bottom-pad));display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.85rem;color:#8fa6c9}
+.wa-float{position:fixed;right:16px;bottom:calc(16px + var(--bottom-pad));z-index:70;width:58px;height:58px;border-radius:50%;background:#1faa55;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.3);text-decoration:none}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:calc(22px + var(--bottom-pad));transform:translate(-50%,90px);background:var(--navy);color:#fff;font-weight:700;font-size:.92rem;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);z-index:80;transition:transform .35s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="#/home" data-nav="home">
+      <span class="brand-mark">ED</span>
+      <span><b>Evansdev</b><small>Web Developer</small></span>
+    </a>
+    <nav class="main" aria-label="Main navigation">
+      <button data-nav="home" class="active">Home</button>
+      <button data-nav="about">About</button>
+      <button data-nav="services">Services</button>
+      <button data-nav="portals">School Portals</button>
+      <button data-nav="work">Portfolio</button>
+      <button data-nav="pricing">Pricing</button>
+      <button data-nav="contact">Contact</button>
+    </nav>
+    <div class="header-cta">
+      <button class="btn btn-ghost btn-sm" data-nav="contact">Get a Quote</button>
+      <a class="btn btn-orange btn-sm" href="https://wa.me/2349039950429?text=Hello%20Evansdev%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp Me</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button data-nav="home">Home <span>→</span></button>
+    <button data-nav="about">About <span>→</span></button>
+    <button data-nav="services">Services <span>→</span></button>
+    <button data-nav="portals">School Portals <span>→</span></button>
+    <button data-nav="work">Portfolio <span>→</span></button>
+    <button data-nav="pricing">Pricing <span>→</span></button>
+    <button data-nav="contact">Contact <span>→</span></button>
+    <a class="btn btn-orange" style="width:100%;margin-top:6px" href="https://wa.me/2349039950429?text=Hello%20Evansdev%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="wrap hero-in">
+      <div>
+        <span class="chip orange hero-anim">● Available for new projects</span>
+        <h1 class="hero-anim d1" style="margin-top:18px">I build <span class="hl2">websites</span> &amp; <span class="hl">school portals</span> that grow your business.</h1>
+        <div class="type-line hero-anim d2">&gt; <span id="typeText">Business Websites</span><span class="cursor"></span></div>
+        <p class="hero-sub hero-anim d2">I'm Evansdev — a professional frontend &amp; backend engineer. I design and build fast, modern websites for businesses, and complete results portals for schools, from scratch to finish. You don't lift a finger.</p>
+        <div class="hero-ctas hero-anim d3">
+          <button class="btn btn-orange" data-nav="contact">Start Your Project →</button>
+          <button class="btn btn-white" data-nav="portals">See School Portals</button>
+        </div>
+        <div class="hero-proof hero-anim d3">
+          <div><b><span class="count" data-to="24">0</span>+</b><span>School portals delivered</span></div>
+          <div><b><span class="count" data-to="10">0</span>+</b><span>Years of experience</span></div>
+          <div><b><span class="count" data-to="100">0</span>%</b><span>Remote — worldwide</span></div>
+        </div>
+      </div>
+      <div class="mock-col hero-anim d2">
+        <div class="float-tag tag-a"><span class="ic" style="background:#dcf5e9">🎓</span><span>Results Published<small>Students check online, instantly</small></span></div>
+        <div class="browser" id="browserMock">
+          <div class="browser-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">your-school-portal.com/dashboard</span></div>
+          <div class="browser-body">
+            <div class="mock-nav"><span style="width:52px"></span><span style="width:38px"></span><span style="width:44px"></span><span style="width:34px"></span></div>
+            <div class="mock-h"></div><div class="mock-h2"></div>
+            <div class="mock-p" style="width:92%"></div><div class="mock-p" style="width:74%"></div>
+            <div class="mock-cards">
+              <div class="mock-card"><b>1,240</b><span>STUDENTS</span><div class="bar"><i data-w="82%"></i></div></div>
+              <div class="mock-card"><b>98%</b><span>RESULTS IN</span><div class="bar"><i class="b2" data-w="98%"></i></div></div>
+              <div class="mock-card"><b>64</b><span>TEACHERS</span><div class="bar"><i class="b3" data-w="64%"></i></div></div>
+            </div>
+            <p style="color:#7e97bd;font-size:.7rem;font-weight:700;margin-top:12px;letter-spacing:.05em">SAMPLE DASHBOARD PREVIEW — YOUR NUMBERS, YOUR SCHOOL</p>
+          </div>
+        </div>
+        <div class="float-tag tag-b"><span class="ic" style="background:#ffede2">🚀</span><span>Website Launched<small>Design • Build • Hosting setup</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+    <span>HTML5 <em>✦</em> CSS3 <em>✦</em> JAVASCRIPT <em>✦</em> PHP <em>✦</em> MYSQL <em>✦</em> BOOTSTRAP <em>✦</em> JQUERY <em>✦</em> GIT <em>✦</em> CPANEL <em>✦</em> AI-POWERED BUILDS <em>✦</em></span>
+  </div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="chip">What I Do</span>
+        <h2>Everything your business needs online — in one place</h2>
+        <p>From a simple business website to a full school management portal, I handle design, development, setup and launch.</p>
+      </div>
+      <div class="grid-3">
+        <article class="svc reveal">
+          <div class="ic ic-blue"><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg></div>
+          <h3>Business Websites</h3><p>Professional, mobile-friendly websites that make your business look serious and turn visitors into customers.</p>
+          <ul><li>Multi-page, custom design</li><li>Fast loading &amp; SEO-ready</li><li>WhatsApp &amp; contact forms</li></ul>
+          <button class="go" data-nav="services">Learn more →</button>
+        </article>
+        <article class="svc reveal">
+          <div class="ic ic-orange"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5M22 8v6"/></svg></div>
+          <h3>School Results Portals</h3><p>Complete portals with Admin, Teacher and Student dashboards — my speciality, delivered to 24+ schools.</p>
+          <ul><li>Students check results online</li><li>Teachers enter scores easily</li><li>Automatic grading &amp; broadsheets</li></ul>
+          <button class="go" data-nav="portals">Explore portals →</button>
+        </article>
+        <article class="svc reveal">
+          <div class="ic ic-green"><svg class="icn" viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 012-2h13v13H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h13"/></svg></div>
+          <h3>Website Redesign</h3><p>Your old or broken website rebuilt properly — modern look, working pages, and everything functioning again.</p>
+          <ul><li>Full redesign &amp; rebuild</li><li>Fix broken pages &amp; links</li><li>Speed &amp; mobile optimisation</li></ul>
+          <button class="go" data-nav="services">Learn more →</button>
+        </article>
+        <article class="svc reveal">
+          <div class="ic ic-gold"><svg class="icn" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.5a3.5 3.5 0 010 7M21 20c0-2.6-1.6-4.4-4-5.2"/></svg></div>
+          <h3>Social Media Growth</h3><p>Content and page management that grows real audiences — from a community of 74,000+ followers and 11M views.</p>
+          <ul><li>Content planning &amp; posting</li><li>Short-form video &amp; graphics</li><li>Page growth strategy</li></ul>
+          <button class="go" data-nav="services">Learn more →</button>
+        </article>
+        <article class="svc reveal">
+          <div class="ic ic-blue"><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9.5l5 2.5-5 2.5zM8 21h8"/></svg></div>
+          <h3>Content Creation Coaching</h3><p>Step-by-step coaching on filming, editing and growing a page — including AI tools like ChatGPT and Google Flow.</p>
+          <ul><li>Faceless content training</li><li>Filming &amp; editing guidance</li><li>For individuals, churches &amp; schools</li></ul>
+          <button class="go" data-nav="services">Learn more →</button>
+        </article>
+        <article class="svc reveal">
+          <div class="ic ic-orange"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div>
+          <h3>Graphics &amp; Short Video</h3><p>Flyers, posters and short videos designed for your pages — clean, clear and made to be shared.</p>
+          <ul><li>Social media graphics</li><li>Posters &amp; banners</li><li>Reels &amp; short-form video</li></ul>
+          <button class="go" data-nav="contact">Request a design →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="stats-band reveal">
+        <div><b><span class="count" data-to="24">0</span>+</b><span>School portals built &amp; supplied</span></div>
+        <div><b><span class="count" data-to="10">0</span>+</b><span>Years combined experience</span></div>
+        <div><b><span class="count" data-to="74">0</span>K+</b><span>Facebook community grown</span></div>
+        <div><b><span class="count" data-to="11">0</span>M</b><span>Content views generated</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="chip orange">Flagship Product</span>
+        <h2>The School Results Portal — see how it works</h2>
+        <p>One system for the whole school. Tap each dashboard to see what Admins, Teachers and Students each get.</p>
+      </div>
+      <div class="portal-shell reveal" id="homePortal"></div>
+      <p style="text-align:center;color:var(--muted);font-size:.86rem;margin-top:12px">Sample demo layout — your portal is filled with your school's real classes, subjects and students.</p>
+      <div style="text-align:center;margin-top:18px"><button class="btn btn-blue" data-nav="portals">Full Portal Features &amp; Pricing →</button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="chip green">How It Works</span>
+        <h2>From first message to launch — I handle everything</h2>
+      </div>
+      <div class="process">
+        <div class="step reveal"><span class="num">STEP 01</span><h3>We Talk</h3><p>Message me on WhatsApp or email. Tell me what you need — a website, a portal, or a redesign.</p></div>
+        <div class="step reveal"><span class="num">STEP 02</span><h3>Plan &amp; Quote</h3><p>You get a clear plan, timeline and price before any work starts. No surprises later.</p></div>
+        <div class="step reveal"><span class="num">STEP 03</span><h3>Design &amp; Build</h3><p>I design and build your site, and show you progress so you can request changes along the way.</p></div>
+        <div class="step reveal"><span class="num">STEP 04</span><h3>Launch &amp; Support</h3><p>Your site goes live, set up properly. I show you how to use it and stay available for support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="chip">The Experience</span><h2>What working with me looks like</h2></div>
+      <div class="testi-viewport reveal"><div class="testi-track" id="testiTrack">
+        <div class="testi"><blockquote>Students check results online from home. Teachers enter scores once, and broadsheets come out automatically — result season without the stress.</blockquote><div class="who"><span class="av">S</span><span><b>For Schools</b><span>What the Results Portal delivers</span></span></div></div>
+        <div class="testi"><blockquote>Your website built from scratch to finish without you doing the heavy work. Send your details, review the progress, and launch a site you're proud to share.</blockquote><div class="who"><span class="av" style="background:#1763e6">B</span><span><b>For Businesses</b><span>What a Website Build includes</span></span></div></div>
+        <div class="testi"><blockquote>Everything explained step by step — filming, editing and growing a page, plus faceless video creation with AI tools, taught in a way beginners can follow.</blockquote><div class="who"><span class="av" style="background:#0a9d62">C</span><span><b>For Learners</b><span>What Coaching covers</span></span></div></div>
+      </div></div>
+      <div class="testi-nav" id="testiNav">
+        <button data-t="0" class="on" aria-label="Show testimonial 1">1</button>
+        <button data-t="1" aria-label="Show testimonial 2">2</button>
+        <button data-t="2" aria-label="Show testimonial 3">3</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap"><div class="cta-band reveal">
+      <div><h2>Ready for a website that works as hard as you do?</h2><p>Tell me about your project today — I'll reply with a plan and a clear quote.</p></div>
+      <div style="display:flex;gap:11px;flex-wrap:wrap">
+        <button class="btn btn-white" data-nav="contact">Get a Free Quote</button>
+        <a class="btn" style="background:var(--navy);color:#fff" href="https://wa.me/2349039950429" target="_blank" rel="noopener">WhatsApp: +234 903 995 0429</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main class="page" id="page-about">
+  <section class="page-hero"><div class="wrap">
+    <div class="crumb">HOME <b>/ ABOUT</b></div>
+    <h1>The developer behind the websites</h1>
+    <p>Professional frontend &amp; backend engineer building websites and school systems that people actually enjoy using.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap"><div class="about-grid">
+    <aside class="profile-card reveal">
+      <div class="avatar">ED</div>
+      <p class="role">Frontend &amp; Backend Engineer</p>
+      <h3>Evansdev</h3>
+      <p style="margin-top:10px;color:#b9cdee;font-size:.94rem">I build complete digital products — from the page your customers see, to the dashboards and databases working behind it.</p>
+      <ul>
+        <li><span>Email</span><b>swissgunners@gmail.com</b></li>
+        <li><span>Phone</span><b>+234 813 548 8853</b></li>
+        <li><span>WhatsApp</span><b>+234 903 995 0429</b></li>
+        <li><span>Works</span><b>Remote — Worldwide</b></li>
+        <li><span>Speciality</span><b>School Portals &amp; Websites</b></li>
+      </ul>
+      <a class="btn btn-orange" style="width:100%;margin-top:22px" href="https://wa.me/2349039950429" target="_blank" rel="noopener">Work With Me</a>
+    </aside>
+    <div>
+      <span class="chip">My Story</span>
+      <h2 style="font-size:1.8rem;margin:14px 0 12px">Over 10 years across web, media &amp; technology</h2>
+      <p style="color:var(--muted);margin-bottom:14px">I'm Evansdev, a professional frontend and backend web engineer with over 10 years of combined experience in digital media, ICT and business operations. I build websites the proper way — clean design on the front, solid code and databases behind it.</p>
+      <p style="color:var(--muted);margin-bottom:14px">My best-known work is school technology: I have built and supplied results portals for <strong style="color:var(--ink)">over 24 schools</strong>, each with Administrative, Teacher and Student dashboards. Students check results online from anywhere, teachers enter scores against a clear marking scheme, and the system handles grading and broadsheets automatically.</p>
+      <p style="color:var(--muted);margin-bottom:30px">I also grow audiences: I built a Facebook community to over 74,000 followers with 11 million views, and I coach beginners — individuals, churches and schools — on content creation, including how to make faceless videos with AI tools like ChatGPT and Google Flow.</p>
+
+      <h3 style="margin-bottom:18px">My technical stack</h3>
+      <div class="skill"><div class="row"><span>HTML5 &amp; CSS3 — Design &amp; Layout</span><span>98%</span></div><div class="track"><div class="fill skill-fill" data-w="98%"></div></div></div>
+      <div class="skill"><div class="row"><span>JavaScript, jQuery &amp; Bootstrap</span><span>95%</span></div><div class="track"><div class="fill skill-fill" data-w="95%"></div></div></div>
+      <div class="skill"><div class="row"><span>PHP &amp; MySQL — Backend &amp; Databases</span><span>94%</span></div><div class="track"><div class="fill o skill-fill" data-w="94%"></div></div></div>
+      <div class="skill"><div class="row"><span>School Portals &amp; Dashboards</span><span>97%</span></div><div class="track"><div class="fill o skill-fill" data-w="97%"></div></div></div>
+      <div class="skill"><div class="row"><span>Git, cPanel &amp; AI-Assisted Building</span><span>92%</span></div><div class="track"><div class="fill skill-fill" data-w="92%"></div></div></div>
+
+      <h3 style="margin:36px 0 20px">Journey</h3>
+      <div class="timeline">
+        <div class="t-item"><span class="yr">TODAY</span><h3>Web Developer &amp; Portal Specialist</h3><p>Building business websites and school results portals for clients remotely, and coaching content creators on filming, editing and AI tools.</p></div>
+        <div class="t-item"><span class="yr">SCHOOL TECHNOLOGY</span><h3>24+ School Portals Delivered</h3><p>Designed and supplied complete results portals — Admin, Teacher and Student dashboards — so schools can publish results online and make marking easier.</p></div>
+        <div class="t-item"><span class="yr">MEDIA &amp; COMMUNITY</span><h3>74,000+ Followers, 11M Views</h3><p>Grew a Facebook community (Swiss Coach Upgunners) to over 74,000 followers with 11 million views, plus 3,000+ followers on TikTok as @swisscoach.</p></div>
+        <div class="t-item"><span class="yr">FOUNDATION</span><h3>10+ Years in Digital Media, ICT &amp; Operations</h3><p>Combined experience across customer support, ICT and business operations — the base for understanding what real businesses and schools actually need.</p></div>
+      </div>
+    </div>
+  </div></div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band reveal">
+    <div><h2>Let's build something proper for your business or school.</h2><p>One message is all it takes to start.</p></div>
+    <button class="btn btn-white" data-nav="contact">Contact Me →</button>
+  </div></div></section>
+</main>
+
+<!-- ================= SERVICES ================= -->
+<main class="page" id="page-services">
+  <section class="page-hero"><div class="wrap">
+    <div class="crumb">HOME <b>/ SERVICES</b></div>
+    <h1>Services built around results</h1>
+    <p>Clear services, clear deliverables. Pick what you need — or message me and I'll recommend the right fit.</p>
+  </div></section>
+
+  <section class="section" style="padding-top:26px"><div class="wrap">
+    <div class="svc-row reveal"><div class="txt">
+      <span class="chip">Most Requested</span><h3>Business Website Development</h3>
+      <p>A complete, professional website built from scratch — not a one-page template. Multiple pages, proper navigation, and an animated, modern home screen that makes a strong first impression.</p>
+      <ul class="checklist"><li>Home, About, Services, Portfolio, Pricing &amp; Contact pages</li><li>Mobile-first design that works on every phone</li><li>WhatsApp chat button &amp; working contact forms</li><li>Domain, hosting &amp; launch setup handled for you</li></ul>
+    </div><div class="mini-panel"><h4>What you receive</h4>
+      <p class="price-tag">Full website <small>— quote by project size</small></p>
+      <ul class="checklist"><li>Custom design in your brand colours</li><li>Content placed &amp; formatted for you</li><li>Basic SEO setup so Google can find you</li><li>Training on how to use your site</li></ul>
+      <button class="btn btn-blue btn-sm" style="margin-top:18px" data-nav="pricing">See Pricing</button>
+    </div></div>
+
+    <div class="svc-row flip reveal"><div class="txt">
+      <span class="chip orange">Speciality</span><h3>School Results Portals</h3>
+      <p>The complete system I have supplied to 24+ schools: three dashboards working together so results move from the teacher's pen to the student's phone without stress.</p>
+      <ul class="checklist"><li>Admin dashboard — classes, subjects, terms &amp; staff</li><li>Teacher dashboard — enter scores with a clear marking scheme</li><li>Student dashboard — check &amp; print results online</li><li>Automatic grades, positions &amp; broadsheets</li></ul>
+    </div><div class="mini-panel"><h4>Why schools choose it</h4>
+      <ul class="checklist"><li>No more manual result compilation</li><li>Parents &amp; students check results from home</li><li>Secure logins for every user</li><li>Works for primary &amp; secondary schools</li></ul>
+      <button class="btn btn-orange btn-sm" style="margin-top:18px" data-nav="portals">See the Portal Page</button>
+    </div></div>
+
+    <div class="svc-row reveal"><div class="txt">
+      <span class="chip green">Fix &amp; Rebuild</span><h3>Website Redesign &amp; Repairs</h3>
+      <p>Already have a website that looks old, loads slowly or simply doesn't work? I rebuild it properly — modern design, working pages, everything functioning.</p>
+      <ul class="checklist"><li>Complete visual redesign</li><li>Broken pages, links &amp; forms fixed</li><li>Speed and mobile improvements</li><li>Content reorganised so visitors find things fast</li></ul>
+    </div><div class="mini-panel"><h4>Good for</h4>
+      <ul class="checklist"><li>Hotels &amp; lodges with outdated sites</li><li>Businesses whose site "isn't functioning"</li><li>Organisations on basic page builders</li></ul>
+      <button class="btn btn-blue btn-sm" style="margin-top:18px" data-nav="contact">Ask for a Review</button>
+    </div></div>
+
+    <div class="svc-row flip reveal"><div class="txt">
+      <span class="chip">Growth</span><h3>Social Media Management &amp; Coaching</h3>
+      <p>From managing your page to teaching you how to run it yourself. I grew my own community to 74,000+ followers — I teach and deliver the same system.</p>
+      <ul class="checklist"><li>Content planning, graphics &amp; short-form video</li><li>Faceless content creation with AI tools</li><li>Coaching for individuals, churches &amp; schools</li><li>ChatGPT, Google Flow, CapCut &amp; InShot training</li></ul>
+    </div><div class="mini-panel"><h4>Coaching covers</h4>
+      <ul class="checklist"><li>Filming &amp; editing, step by step</li><li>Growing a Facebook page &amp; TikTok</li><li>Writing prompts that get the video you want</li><li>Posting the right way, consistently</li></ul>
+      <button class="btn btn-blue btn-sm" style="margin-top:18px" data-nav="contact">Book Coaching</button>
+    </div></div>
+  </div></section>
+
+  <section class="section" style="background:var(--bg2)"><div class="wrap">
+    <div class="section-head center reveal"><span class="chip">Questions</span><h2>Frequently asked questions</h2></div>
+    <div style="max-width:760px;margin:0 auto" class="reveal">
+      <details class="faq"><summary>How long does a website take?</summary><div class="faq-body">A standard business website typically takes 1–2 weeks from the day you send your details. A school portal takes longer depending on the number of features — you'll get an exact timeline in your quote before work starts.</div></details>
+      <details class="faq"><summary>What do you need from me to start?</summary><div class="faq-body">Just your business details: name, what you do, your logo if you have one, photos and the pages you want. If you don't have some of these, I can guide you — the whole point is that you don't have to do the heavy work.</div></details>
+      <details class="faq"><summary>Can students really check results from home?</summary><div class="faq-body">Yes. Each student gets a secure login. Once the school publishes results, students and parents can view and print them from any phone or computer, anywhere.</div></details>
+      <details class="faq"><summary>Do you work with clients outside Nigeria?</summary><div class="faq-body">Yes — I work remotely with clients anywhere, including the US and Canada. We communicate by WhatsApp and email, and you see progress as I build.</div></details>
+      <details class="faq"><summary>Will I be able to update the website myself?</summary><div class="faq-body">Yes. After launch I show you how to use your site or portal. For schools, your Admin dashboard is designed so your staff can run it without technical skills.</div></details>
+    </div>
+  </div></section>
+</main>
+
+<!-- ================= PORTALS ================= -->
+<main class="page" id="page-portals">
+  <section class="page-hero"><div class="wrap">
+    <div class="crumb">HOME <b>/ SCHOOL PORTALS</b></div>
+    <h1>School Results Portals that end result-season stress</h1>
+    <p>Built and supplied to 24+ schools. Admin, Teacher and Student dashboards in one secure system.</p>
+    <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:24px">
+      <button class="btn btn-orange" data-nav="contact">Get a Portal for My School</button>
+      <button class="btn btn-white" data-nav="pricing">See Pricing</button>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head reveal"><span class="chip orange">Live Demo Layout</span><h2>Try the three dashboards</h2><p>Switch between dashboards to see exactly what each person in your school experiences.</p></div>
+    <div class="portal-shell reveal" id="portalMain"></div>
+    <p style="color:var(--muted);font-size:.86rem;margin-top:12px">Sample demo layout with example figures — your portal is built with your school's real classes, subjects, marking scheme and students.</p>
+  </div></section>
+
+  <section class="section" style="background:var(--bg2);padding-top:60px"><div class="wrap">
+    <div class="section-head center reveal"><span class="chip">Why It Matters</span><h2>What changes when your school goes online</h2></div>
+    <div class="grid-3">
+      <article class="svc reveal"><div class="ic ic-blue"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Faster Results</h3><p>Teachers enter scores once. The system computes totals, averages, grades and positions automatically — broadsheets in minutes, not days.</p></article>
+      <article class="svc reveal"><div class="ic ic-green"><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>Secure &amp; Private</h3><p>Every admin, teacher and student has their own login. Students only ever see their own results.</p></article>
+      <article class="svc reveal"><div class="ic ic-orange"><svg class="icn" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Check From Anywhere</h3><p>Parents and students check results on any phone — no travelling to school, no queues at the notice board.</p></article>
+      <article class="svc reveal"><div class="ic ic-gold"><svg class="icn" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Clear Marking Scheme</h3><p>CA and exam scores follow your school's exact marking scheme, set once by Admin and applied to every class.</p></article>
+      <article class="svc reveal"><div class="ic ic-blue"><svg class="icn" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4V9h16v9h-2M6 14h12v7H6z"/></svg></div><h3>Printable Report Cards</h3><p>Clean, professional result slips and broadsheets, ready to print or download as needed.</p></article>
+      <article class="svc reveal"><div class="ic ic-green"><svg class="icn" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M15.5 3.13a4 4 0 010 7.75"/></svg></div><h3>Whole-School Control</h3><p>Admin manages classes, subjects, sessions, terms and staff accounts from one dashboard.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head reveal"><span class="chip green">Setup Process</span><h2>Getting your school portal — 4 simple steps</h2></div>
+    <div class="process">
+      <div class="step reveal"><span class="num">STEP 01</span><h3>School Details</h3><p>Send your school name, classes, subjects and marking scheme. That's all I need from you.</p></div>
+      <div class="step reveal"><span class="num">STEP 02</span><h3>Portal Built</h3><p>I build and configure your portal with your school's branding, classes and subjects.</p></div>
+      <div class="step reveal"><span class="num">STEP 03</span><h3>Staff Training</h3><p>I train your Admin and teachers on entering scores and publishing results — it's simple.</p></div>
+      <div class="step reveal"><span class="num">STEP 04</span><h3>Go Live</h3><p>Students get their logins and start checking results online from the very next term.</p></div>
+    </div>
+    <div class="cta-band reveal" style="margin-top:44px">
+      <div><h2>Join 24+ schools already using this system</h2><p>Message me with your school name and I'll send you a plan and quote.</p></div>
+      <a class="btn btn-white" href="https://wa.me/2349039950429?text=Hello%20Evansdev%2C%20I%20need%20a%20results%20portal%20for%20my%20school." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div></section>
+</main>
+
+<!-- ================= PORTFOLIO ================= -->
+<main class="page" id="page-work">
+  <section class="page-hero"><div class="wrap">
+    <div class="crumb">HOME <b>/ PORTFOLIO</b></div>
+    <h1>Work &amp; project types</h1>
+    <p>A look at the kinds of projects I build and deliver. Filter by type to find what's closest to yours.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="filters reveal" id="workFilters">
+      <button class="active" data-filter="all">All Work</button>
+      <button data-filter="portal">School Portals</button>
+      <button data-filter="website">Business Websites</button>
+      <button data-filter="content">Content &amp; Media</button>
+    </div>
+    <div class="grid-3" id="workGrid">
+      <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-navy"><div>School Results Portal<small>Admin • Teacher • Student</small></div></div><div class="work-body"><h3>Complete Results Portal System</h3><p>The flagship system supplied to 24+ schools — score entry, automatic grading, broadsheets and online result checking.</p><div class="work-tags"><span>PHP</span><span>MySQL</span><span>Dashboards</span></div></div></article>
+      <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-blue"><div>Student Result Checker<small>Online • Printable</small></div></div><div class="work-body"><h3>Online Result Checking</h3><p>Secure student logins to view and print term results from any phone — no queues, no travel to school.</p><div class="work-tags"><span>Student Login</span><span>Report Cards</span></div></div></article>
+      <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-green"><div>Teacher Score Entry<small>Marking Scheme Built In</small></div></div><div class="work-body"><h3>Teacher Marking Dashboard</h3><p>Class-by-class score entry with CA + exam structure, making marking faster and error-free.</p><div class="work-tags"><span>Score Entry</span><span>Broadsheets</span></div></div></article>
+      <article class="work-card reveal" data-cat="website"><div class="work-thumb th-orange"><div>Business Website<small>Multi-Page • Animated</small></div></div><div class="work-body"><h3>Professional Business Websites</h3><p>Multi-page business sites with animated home screens, services, portfolio, pricing and contact pages — like this very website.</p><div class="work-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div></div></article>
+      <article class="work-card reveal" data-cat="website"><div class="work-thumb th-gold"><div>Hotel &amp; Hospitality Sites<small>Bookings • Enquiries</small></div></div><div class="work-body"><h3>Hotel Website Builds &amp; Redesigns</h3><p>Websites and redesigns for hotels and lodges — rooms, galleries and enquiry routes that bring in guests.</p><div class="work-tags"><span>Redesign</span><span>Enquiries</span></div></div></article>
+      <article class="work-card reveal" data-cat="website"><div class="work-thumb th-plum"><div>School Websites<small>Public Site + Portal</small></div></div><div class="work-body"><h3>School Websites with Portal Links</h3><p>Public-facing school websites — admissions, news and about pages — connected directly to the results portal.</p><div class="work-tags"><span>Admissions</span><span>Portal Link</span></div></div></article>
+      <article class="work-card reveal" data-cat="content"><div class="work-thumb th-blue"><div>Swiss Coach Upgunners<small>74,000+ Followers • 11M Views</small></div></div><div class="work-body"><h3>Facebook Community Growth</h3><p>Built and grew a football community page to over 74,000 followers and 11 million views with consistent content.</p><div class="work-tags"><span>Facebook</span><span>Short Video</span></div></div></article>
+      <article class="work-card reveal" data-cat="content"><div class="work-thumb th-orange"><div>Faceless Content Class<small>ChatGPT • Google Flow • CapCut</small></div></div><div class="work-body"><h3>Content Creation Coaching</h3><p>Free class teaching beginners faceless content: ideas and scripts with ChatGPT, video with Google Flow, editing with CapCut &amp; InShot.</p><div class="work-tags"><span>Coaching</span><span>AI Video</span></div></div></article>
+      <article class="work-card reveal" data-cat="content"><div class="work-thumb th-green"><div>Graphics &amp; Posters<small>Flyers • Banners • Social Posts</small></div></div><div class="work-body"><h3>Design for Pages &amp; Events</h3><p>Posters, flyers and social media graphics designed clean and clear — including sample work for hotels and events.</p><div class="work-tags"><span>Posters</span><span>Social Graphics</span></div></div></article>
+    </div>
+    <div class="cta-band reveal" style="margin-top:44px">
+      <div><h2>Your project could be next</h2><p>Tell me what you're building and I'll tell you honestly how I'd approach it.</p></div>
+      <button class="btn btn-white" data-nav="contact">Start a Project →</button>
+    </div>
+  </div></section>
+</main>
+
+<!-- ================= PRICING ================= -->
+<main class="page" id="page-pricing">
+  <section class="page-hero"><div class="wrap">
+    <div class="crumb">HOME <b>/ PRICING</b></div>
+    <h1>Honest pricing, quoted before work starts</h1>
+    <p>Every project is quoted clearly based on its size. Use the guide below, then try the estimator for your project.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="price-grid">
+      <div class="price-card reveal"><h3>Starter Website</h3><p class="amt">Quote<small> / project</small></p><p class="desc">For new businesses that need a proper online presence fast.</p>
+        <ul><li>Up to 5 pages</li><li>Mobile-friendly custom design</li><li>WhatsApp button &amp; contact form</li><li>Basic SEO setup</li><li class="no">Blog / news section</li><li class="no">Online payments</li></ul>
+        <button class="btn btn-ghost" data-nav="contact">Request Quote</button></div>
+      <div class="price-card pop reveal"><span class="pop-tag">MOST POPULAR</span><h3>Business Website Pro</h3><p class="amt">Quote<small> / project</small></p><p class="desc">The full multi-page website — animated home screen, many layouts, room to grow.</p>
+        <ul><li>Up to 10 pages, multiple layouts</li><li>Animated home screen &amp; effects</li><li>Portfolio / gallery &amp; pricing pages</li><li>Blog / news section</li><li>SEO setup &amp; Google visibility basics</li><li class="no">Online payments / shop</li></ul>
+        <button class="btn btn-orange" data-nav="contact">Request Quote</button></div>
+      <div class="price-card reveal"><h3>School Results Portal</h3><p class="amt">Quote<small> / school</small></p><p class="desc">The complete portal system, configured for your school.</p>
+        <ul><li>Admin, Teacher &amp; Student dashboards</li><li>Score entry with your marking scheme</li><li>Automatic grades &amp; broadsheets</li><li>Online result checking &amp; printing</li><li>Staff training included</li><li>Public school website (add-on)</li></ul>
+        <button class="btn btn-blue" data-nav="contact">Request Quote</button></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px" class="reveal">Prices depend on pages, features and content readiness — your exact quote comes before any payment, with no hidden charges.</p>
+
+    <div class="section-head reveal" style="margin-top:64px"><span class="chip orange">Compare</span><h2>What's included</h2></div>
+    <div class="reveal" style="overflow:hidden;border-radius:16px">
+    <table class="cmp"><thead><tr><th>Feature</th><th>Starter</th><th>Business Pro</th><th>School Portal</th></tr></thead><tbody>
+      <tr><td data-l="Feature"><b>Pages</b></td><td data-l="Starter">Up to 5</td><td data-l="Business Pro">Up to 10</td><td data-l="School Portal">Portal + dashboards</td></tr>
+      <tr><td data-l="Feature"><b>Animated home screen</b></td><td data-l="Starter">Basic</td><td data-l="Business Pro">Full animation</td><td data-l="School Portal">Dashboard design</td></tr>
+      <tr><td data-l="Feature"><b>WhatsApp &amp; forms</b></td><td data-l="Starter">✓ Included</td><td data-l="Business Pro">✓ Included</td><td data-l="School Portal">✓ Enquiry page</td></tr>
+      <tr><td data-l="Feature"><b>User logins</b></td><td data-l="Starter">—</td><td data-l="Business Pro">—</td><td data-l="School Portal">✓ Admin / Teacher / Student</td></tr>
+      <tr><td data-l="Feature"><b>Training</b></td><td data-l="Starter">Basic handover</td><td data-l="Business Pro">Full handover</td><td data-l="School Portal">✓ Staff training</td></tr>
+    </tbody></table></div>
+
+    <div class="section-head reveal" style="margin-top:64px"><span class="chip green">Estimator</span><h2>Plan your project</h2><p>Tap your options to see the likely timeline and scope. Your exact price quote is confirmed free after we talk — it depends on your exact content and features.</p></div>
+    <div class="est reveal">
+      <label>Project type</label>
+      <div class="opt-row" id="estType">
+        <button class="on" data-v="website">Business Website</button>
+        <button data-v="portal">School Portal</button>
+        <button data-v="redesign">Website Redesign</button>
+        <button data-v="shop">Website + Online Payments</button>
+      </div>
+      <label>Size</label>
+      <div class="opt-row" id="estSize">
+        <button class="on" data-v="small">Small (up to 5 pages)</button>
+        <button data-v="medium">Medium (6–10 pages)</button>
+        <button data-v="large">Large (10+ pages / full portal)</button>
+      </div>
+      <label>Extras (tap to add)</label>
+      <div class="opt-row" id="estExtras">
+        <button data-v="blog">Blog / News</button>
+        <button data-v="gallery">Gallery / Portfolio</button>
+        <button data-v="training">Extra Training</button>
+        <button data-v="content">Content Writing Help</button>
+      </div>
+      <div class="est-out">
+        <span style="font-weight:800;font-size:.82rem;letter-spacing:.08em;color:#8ab2ff">YOUR PROJECT GUIDE</span>
+        <div class="amt" id="estAmt">Let's talk — tap options</div>
+        <p id="estNote">This is a planning guide only. Message me and I'll give you an exact, honest quote for your project — no obligation.</p>
+        <button class="btn btn-orange btn-sm" style="margin-top:14px" data-nav="contact">Get My Exact Quote →</button>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ================= CONTACT ================= -->
+<main class="page" id="page-contact">
+  <section class="page-hero"><div class="wrap">
+    <div class="crumb">HOME <b>/ CONTACT</b></div>
+    <h1>Let's build yours — from scratch to finish</h1>
+    <p>Send one message with what you need. I'll reply with a plan, timeline and clear quote.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap"><div class="contact-grid">
+    <div class="reveal">
+      <div class="c-card"><span class="ic ic-green"><svg class="icn" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1121 11.5z"/></svg></span><div><h3>WhatsApp (fastest reply)</h3><p>Chat with me directly about your project.</p><a href="https://wa.me/2349039950429" target="_blank" rel="noopener">+234 903 995 0429</a></div></div>
+      <div class="c-card"><span class="ic ic-blue"><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><h3>Email</h3><p>For detailed project briefs and documents.</p><a href="mailto:swissgunners@gmail.com">swissgunners@gmail.com</a></div></div>
+      <div class="c-card"><span class="ic ic-orange"><svg class="icn" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 012 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0122 16.9z"/></svg></span><div><h3>Phone</h3><p>Call during business hours.</p><a href="tel:+2348135488853">+234 813 548 8853</a></div></div>
+      <div class="c-card"><span class="ic ic-gold"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></span><div><h3>Working Area</h3><p>Remote — I build for clients anywhere in the world. Communication by WhatsApp &amp; email, progress shown as I build.</p></div></div>
+      <div style="background:var(--green-soft);border-radius:16px;padding:20px">
+        <h3 style="font-size:1rem;color:var(--green)">● Currently available</h3>
+        <p style="color:var(--ink2);font-size:.93rem;margin-top:5px">I'm taking on new website and school portal projects now. The earlier you message, the earlier your launch date.</p>
+      </div>
+    </div>
+
+    <form class="quote reveal" id="quoteForm">
+      <h3 style="font-size:1.25rem">Request a free quote</h3>
+      <p style="color:var(--muted);font-size:.93rem;margin-top:5px">Fill this in, then send it to me on WhatsApp or by email — it opens with everything already typed.</p>
+      <label for="fName">Your name</label>
+      <input id="fName" type="text" placeholder="e.g. Mrs. Johnson" autocomplete="name">
+      <label for="fOrg">Business / School name</label>
+      <input id="fOrg" type="text" placeholder="e.g. Bright Future Academy">
+      <label for="fType">What do you need?</label>
+      <select id="fType">
+        <option>Business Website</option>
+        <option>School Results Portal</option>
+        <option>School Website + Portal</option>
+        <option>Website Redesign</option>
+        <option>Social Media / Content Coaching</option>
+        <option>Graphics / Poster Design</option>
+        <option>Something else</option>
+      </select>
+      <label for="fMsg">Tell me about your project</label>
+      <textarea id="fMsg" placeholder="What should the website do? How many pages? Any deadline?"></textarea>
+      <div class="form-actions">
+        <button type="button" class="btn btn-wa" id="sendWa">Send via WhatsApp</button>
+        <button type="button" class="btn btn-blue" id="sendMail">Send via Email</button>
+      </div>
+      <p class="form-note">This form doesn't store anything — it simply opens WhatsApp or your email app with your message ready to send.</p>
+    </form>
+  </div></div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="footer-in">
+    <div class="footer-brand"><b>Evansdev</b><p>Professional frontend &amp; backend engineer building business websites and school results portals — from scratch to finish, remotely and worldwide.</p>
+      <p style="margin-top:14px"><a href="mailto:swissgunners@gmail.com">swissgunners@gmail.com</a><br><a href="https://wa.me/2349039950429" target="_blank" rel="noopener">WhatsApp +234 903 995 0429</a></p></div>
+    <div><h4>Pages</h4><ul>
+      <li><button data-nav="home">Home</button></li><li><button data-nav="about">About</button></li>
+      <li><button data-nav="services">Services</button></li><li><button data-nav="portals">School Portals</button></li>
+      <li><button data-nav="work">Portfolio</button></li><li><button data-nav="pricing">Pricing</button></li>
+    </ul></div>
+    <div><h4>Services</h4><ul>
+      <li><button data-nav="services">Business Websites</button></li><li><button data-nav="portals">School Results Portals</button></li>
+      <li><button data-nav="services">Website Redesign</button></li><li><button data-nav="services">Content Coaching</button></li>
+      <li><button data-nav="services">Social Media Growth</button></li>
+    </ul></div>
+    <div><h4>Start a Project</h4><p>Tell me what you need and get a clear plan and quote — no obligation.</p>
+      <button class="btn btn-orange btn-sm" style="margin-top:14px" data-nav="contact">Get a Free Quote →</button></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Evansdev. All rights reserved.</span><span>HTML5 • CSS3 • JavaScript • PHP • MySQL</span></div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/2349039950429?text=Hello%20Evansdev%2C%20I%20need%20a%20website." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PAGES=["home","about","services","portals","work","pricing","contact"];
+  function go(page){
+    if(PAGES.indexOf(page)<0) page="home";
+    PAGES.forEach(function(p){
+      var el=document.getElementById("page-"+p);
+      if(el) el.classList.toggle("active",p===page);
+    });
+    document.querySelectorAll("[data-nav]").forEach(function(b){
+      if(b.tagName==="BUTTON") b.classList.toggle("active",b.getAttribute("data-nav")===page);
+    });
+    var mm=document.getElementById("mobileMenu"); mm.classList.remove("open");
+    document.getElementById("burger").setAttribute("aria-expanded","false");
+    window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+    if(location.hash!=="#/"+page){ history.replaceState(null,"","#/"+page); }
+    requestAnimationFrame(function(){ observeReveals(); animateSkills(); });
+  }
+  document.addEventListener("click",function(e){
+    var t=e.target.closest("[data-nav]");
+    if(t){ e.preventDefault(); go(t.getAttribute("data-nav")); }
+  });
+  window.addEventListener("hashchange",function(){
+    var h=location.hash.replace("#/","").replace("#","");
+    if(h) go(h);
+  });
+  var burger=document.getElementById("burger"), mm=document.getElementById("mobileMenu");
+  burger.addEventListener("click",function(){
+    var open=mm.classList.toggle("open");
+    burger.setAttribute("aria-expanded",open?"true":"false");
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById("toast"), toastTimer=null;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove("show")},3400); }
+
+  /* Typing rotator */
+  var words=["Business Websites","School Results Portals","Admin Dashboards","Teacher Dashboards","Student Result Checking","Website Redesigns","Online Broadsheets"];
+  var typeEl=document.getElementById("typeText"), wi=0, ci=words[0].length, deleting=false;
+  var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(){
+    var word=words[wi];
+    if(!deleting){ ci++; if(ci>=word.length){ ci=word.length; deleting=true; setTimeout(tick,1700); typeEl.textContent=word; return; } }
+    else { ci--; if(ci<=0){ ci=0; deleting=false; wi=(wi+1)%words.length; } }
+    typeEl.textContent=words[wi].slice(0,ci);
+    setTimeout(tick, deleting?38:75);
+  }
+  if(typeEl && !reduceMotion) setTimeout(tick,1400); else if(typeEl) typeEl.textContent=words[0];
+
+  /* Counters + mock bars */
+  function runCounters(scope){
+    (scope||document).querySelectorAll(".count").forEach(function(el){
+      if(el.dataset.done) return; el.dataset.done="1";
+      var to=parseInt(el.dataset.to,10), start=null;
+      if(reduceMotion){ el.textContent=to; return; }
+      function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/1300,1); el.textContent=Math.round(to*p); if(p<1) requestAnimationFrame(step); else el.textContent=to; }
+      requestAnimationFrame(step);
+    });
+    document.querySelectorAll(".mock-card .bar i").forEach(function(b){ b.style.width=b.dataset.w; });
+  }
+
+  /* Reveal on scroll */
+  var io=null;
+  function observeReveals(){
+    var els=document.querySelectorAll(".page.active .reveal:not(.in)");
+    if(!("IntersectionObserver" in window) || reduceMotion){ els.forEach(function(e){e.classList.add("in")}); runCounters(document); animateSkills(); return; }
+    if(io) io.disconnect();
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); runCounters(en.target.parentElement||document); animateSkills(); } });
+    },{threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+    runCounters(document);
+  }
+
+  /* Skill bars */
+  function animateSkills(){
+    if(!document.getElementById("page-about").classList.contains("active")) return;
+    document.querySelectorAll(".skill-fill").forEach(function(f){ f.style.width=f.dataset.w; });
+  }
+
+  /* Portal demo (shared markup for Home + Portals page) */
+  var portalHTML=
+    '<div class="portal-top"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><b style="font-family:Sora;font-size:.92rem;margin-left:6px">School Results Portal</b><span class="pill blue" style="margin-left:auto">2025/26 • Term 2</span></div>'+
+    '<div class="portal-tabs"><button class="active" data-pane="admin">🛠 Admin Dashboard</button><button data-pane="teacher">✏️ Teacher Dashboard</button><button data-pane="student">🎓 Student Dashboard</button></div>'+
+    '<div class="portal-pane active" data-pane-panel="admin"><div class="pane-grid">'+
+      '<div class="pane-stat"><b>1,240</b><span>ENROLLED STUDENTS</span></div><div class="pane-stat"><b>64</b><span>TEACHERS</span></div><div class="pane-stat"><b>18</b><span>CLASSES</span></div></div>'+
+      '<ul class="pane-list"><li>Manage classes, subjects &amp; sessions <span class="pill">Full control</span></li><li>Set the marking scheme (CA + Exam) <span class="pill">Once, applies to all</span></li><li>Publish / withhold results <span class="pill warn">You decide when</span></li><li>Create staff &amp; student accounts <span class="pill">Secure logins</span></li></ul></div>'+
+    '<div class="portal-pane" data-pane-panel="teacher"><div class="pane-grid">'+
+      '<div class="pane-stat"><b>JSS 2A</b><span>MY CLASS</span></div><div class="pane-stat"><b>42</b><span>STUDENTS</span></div><div class="pane-stat"><b>98%</b><span>SCORES ENTERED</span></div></div>'+
+      '<div class="chart"><div style="height:55%"><i style="height:100%"></i></div><div style="height:72%"><i style="height:100%"></i></div><div style="height:64%"><i style="height:100%"></i></div><div style="height:88%"><i style="height:100%"></i></div><div style="height:79%"><i style="height:100%"></i></div></div><div class="chart-lbl"><span>Maths</span><span>English</span><span>Science</span><span>Social</span><span>CRS</span></div>'+
+      '<ul class="pane-list" style="margin-top:10px"><li>Enter CA &amp; exam scores per subject <span class="pill">Guided by scheme</span></li><li>Totals, grades &amp; positions calculate automatically <span class="pill">No manual maths</span></li></ul></div>'+
+    '<div class="portal-pane" data-pane-panel="student"><div class="pane-grid">'+
+      '<div class="pane-stat"><b>Adaeze O.</b><span>JSS 2A • TERM 2</span></div><div class="pane-stat"><b>86.4%</b><span>AVERAGE</span></div><div class="pane-stat"><b>3rd</b><span>CLASS POSITION</span></div></div>'+
+      '<ul class="pane-list"><li>Mathematics — 88 <span class="pill">A</span></li><li>English Language — 84 <span class="pill">A</span></li><li>Basic Science — 91 <span class="pill">A</span></li><li>Social Studies — 79 <span class="pill blue">B</span></li><li>Download / print result slip <span class="pill">PDF-ready</span></li></ul></div>';
+  ["homePortal","portalMain"].forEach(function(id){ var el=document.getElementById(id); if(el) el.innerHTML=portalHTML; });
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest(".portal-tabs button"); if(!btn) return;
+    var shell=btn.closest(".portal-shell");
+    shell.querySelectorAll(".portal-tabs button").forEach(function(b){ b.classList.toggle("active",b===btn); });
+    shell.querySelectorAll(".portal-pane").forEach(function(p){ p.classList.toggle("active",p.dataset.panePanel===btn.dataset.pane); });
+  });
+
+  /* Testimonials */
+  var tIdx=0, track=document.getElementById("testiTrack");
+  function showTesti(i){
+    tIdx=i; if(track) track.style.transform="translateX(-"+(i*100)+"%)";
+    document.querySelectorAll("#testiNav button").forEach(function(b){ b.classList.toggle("on",parseInt(b.dataset.t,10)===i); });
+  }
+  document.querySelectorAll("#testiNav button").forEach(function(b){ b.addEventListener("click",function(){ showTesti(parseInt(b.dataset.t,10)); }); });
+  if(!reduceMotion) setInterval(function(){ if(document.getElementById("page-home").classList.contains("active")) showTesti((tIdx+1)%3); },6000);
+
+  /* Portfolio filter */
+  var wf=document.getElementById("workFilters");
+  if(wf) wf.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    wf.querySelectorAll("button").forEach(function(x){ x.classList.toggle("active",x===b); });
+    var f=b.dataset.filter;
+    document.querySelectorAll("#workGrid .work-card").forEach(function(card){
+      var show=(f==="all"||card.dataset.cat===f);
+      card.style.display=show?"":"none"; if(show){ card.classList.add("in"); }
+    });
+  });
+
+  /* Marquee duplicate for loop */
+  var mt=document.getElementById("marqueeTrack"); if(mt) mt.innerHTML=mt.innerHTML+mt.innerHTML;
+
+  /* Estimator */
+  var est={type:"website",size:"small",extras:{}};
+  var ranges={
+    website:{small:"Typical timeline: 1–2 weeks · Standard scope",medium:"Typical timeline: 2–3 weeks · Full scope",large:"Typical timeline: 3–5 weeks · Advanced scope"},
+    portal:{small:"Typical timeline: 2–3 weeks · Core portal",medium:"Typical timeline: 3–5 weeks · Full portal",large:"Typical timeline: 5–8 weeks · Full portal + website"},
+    redesign:{small:"Typical timeline: 1 week · Light rebuild",medium:"Typical timeline: 1–2 weeks · Full rebuild",large:"Typical timeline: 2–4 weeks · Complete rebuild"},
+    shop:{small:"Typical timeline: 2–3 weeks · Shop setup",medium:"Typical timeline: 3–5 weeks · Full shop",large:"Typical timeline: 5–7 weeks · Advanced shop"}
+  };
+  var extraNote={blog:" + blog/news setup",gallery:" + gallery/portfolio",training:" + extra staff training",content:" + content writing help"};
+  function updateEst(){
+    var amt=document.getElementById("estAmt"); if(!amt) return;
+    var base=ranges[est.type][est.size];
+    var extras=Object.keys(est.extras).filter(function(k){return est.extras[k]});
+    amt.textContent=base+(extras.length?"  ·  includes extras":"");
+    document.getElementById("estNote").textContent="Planning guide for the options you picked"+(extras.length?(" ("+extras.map(function(k){return extraNote[k].replace(" + ","")}).join(", ")+")"):"")+". Timelines assume your content is ready — your exact price quote is free after a short chat about your project.";
+  }
+  function bindOpt(id,key,multi){
+    var box=document.getElementById(id); if(!box) return;
+    box.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      if(multi){ b.classList.toggle("on"); est.extras[b.dataset.v]=b.classList.contains("on"); }
+      else { box.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)}); est[key]=b.dataset.v; }
+      updateEst();
+    });
+  }
+  bindOpt("estType","type",false); bindOpt("estSize","size",false); bindOpt("estExtras",null,true); updateEst();
+
+  /* Quote form -> WhatsApp / Email */
+  function formText(){
+    var name=document.getElementById("fName").value.trim(),
+        org=document.getElementById("fOrg").value.trim(),
+        type=document.getElementById("fType").value,
+        msg=document.getElementById("fMsg").value.trim();
+    var lines=["Hello Evansdev, I need a project quote.","", "Name: "+(name||"—"),"Business/School: "+(org||"—"),"Project type: "+type,"Details: "+(msg||"—")];
+    return lines.join("\n");
+  }
+  document.getElementById("sendWa").addEventListener("click",function(){
+    if(!document.getElementById("fName").value.trim()){ toast("Please add your name first — then tap send again."); document.getElementById("fName").focus(); return; }
+    window.open("https://wa.me/2349039950429?text="+encodeURIComponent(formText()),"_blank");
+    toast("Opening WhatsApp with your quote request ready to send.");
+  });
+  document.getElementById("sendMail").addEventListener("click",function(){
+    if(!document.getElementById("fName").value.trim()){ toast("Please add your name first — then tap send again."); document.getElementById("fName").focus(); return; }
+    location.href="mailto:swissgunners@gmail.com?subject="+encodeURIComponent("Project Quote Request — "+document.getElementById("fType").value)+"&body="+encodeURIComponent(formText());
+    toast("Opening your email app with your quote request ready.");
+  });
+
+  /* Init from hash */
+  var start=location.hash.replace("#/","").replace("#","");
+  go(PAGES.indexOf(start)>=0?start:"home");
+})();
+</script>
+</body>
+</html>
