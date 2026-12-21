@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Evansdev — Web Developer & School Portals | Business Website</title>
-<meta name="description" content="Evansdev builds professional business websites and school results portals with Admin, Teacher and Student dashboards. 24+ school portals delivered." />
+<meta name="description" content="Evansdev by Solomon Azubuike: live web apps, business websites and school results portals. See Sanewise, JBLINK Footies, A-Z New Age Tutors LMS, GbeseBook and 24+ school portals." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -312,6 +312,12 @@ svg.icn{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;st
 .th-navy{background:linear-gradient(140deg,#0a1f3d,#17457f)} .th-blue{background:linear-gradient(140deg,#1763e6,#5b93ff)}
 .th-orange{background:linear-gradient(140deg,#e05307,#ff8a3d)} .th-green{background:linear-gradient(140deg,#067a4a,#1db877)}
 .th-gold{background:linear-gradient(140deg,#a87400,#e9a100)} .th-plum{background:linear-gradient(140deg,#4b2a85,#7a4fd0)}
+.work-card{display:flex;flex-direction:column}.work-body{display:flex;flex-direction:column;flex:1}.work-body p{flex:1}
+.live-badge{position:absolute;top:14px;left:14px;background:#fff;color:#067a4a;font-family:Manrope;font-size:.72rem;font-weight:900;letter-spacing:.06em;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.client-badge{position:absolute;top:14px;right:14px;background:rgba(8,17,32,.82);color:#fff;font-family:Manrope;font-size:.72rem;font-weight:900;letter-spacing:.05em;padding:6px 11px;border-radius:999px}
+.work-icon{width:76px;height:76px;border-radius:20px;object-fit:cover;box-shadow:0 12px 28px rgba(0,0,0,.28);margin-bottom:12px;background:#fff}
+.view-live{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:16px;padding:12px 18px;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;text-decoration:none}
+.view-live:active{transform:scale(.98)} @media(prefers-color-scheme:dark){.view-live{background:var(--blue);color:#081120}}
 
 /* pricing */
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
@@ -749,19 +755,26 @@ footer.site a{color:#b9cdee;text-decoration:none;font-weight:600;font-size:.92re
 <main class="page" id="page-work">
   <section class="page-hero"><div class="wrap">
     <div class="crumb">HOME <b>/ PORTFOLIO</b></div>
-    <h1>Work &amp; project types</h1>
-    <p>A look at the kinds of projects I build and deliver. Filter by type to find what's closest to yours.</p>
+    <h1>Live work you can open</h1>
+    <p>Real projects, built and running. Tap any project to open it live on your phone.</p>
   </div></section>
 
   <section class="section"><div class="wrap">
     <div class="filters reveal" id="workFilters">
       <button class="active" data-filter="all">All Work</button>
+      <button data-filter="app">Live Apps</button>
+      <button data-filter="client">Client Work</button>
       <button data-filter="portal">School Portals</button>
       <button data-filter="website">Business Websites</button>
       <button data-filter="content">Content &amp; Media</button>
     </div>
     <div class="grid-3" id="workGrid">
-      <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-navy"><div>School Results Portal<small>Admin • Teacher • Student</small></div></div><div class="work-body"><h3>Complete Results Portal System</h3><p>The flagship system supplied to 24+ schools — score entry, automatic grading, broadsheets and online result checking.</p><div class="work-tags"><span>PHP</span><span>MySQL</span><span>Dashboards</span></div></div></article>
+      <article class="work-card reveal" data-cat="app"><div class="work-thumb th-green"><span class="live-badge">● LIVE</span><div><img class="work-icon" src="https://evansdevhq.github.io/sanewise/icon-512.png" alt="Sanewise app icon" loading="lazy"><br>Sanewise<small>Social App by Sane</small></div></div><div class="work-body"><h3>Sanewise — Social App</h3><p>A Facebook-style social app with profiles, posts, stories, groups, private messages, voice notes, calls, push notifications and an admin dashboard.</p><div class="work-tags"><span>JavaScript</span><span>Supabase</span><span>Push Notifications</span><span>PWA</span></div><a class="view-live" href="https://evansdevhq.github.io/sanewise/" target="_blank" rel="noopener">Open Sanewise →</a></div></article>
+      <article class="work-card reveal" data-cat="client app"><div class="work-thumb th-navy"><span class="live-badge">● LIVE</span><span class="client-badge">CLIENT WORK</span><div><img class="work-icon" src="https://evansdevhq.github.io/jblink/icon-512.png" alt="JBLINK Footies app icon" loading="lazy"><br>JBLINK Footies<small>Handmade Footwear Store</small></div></div><div class="work-body"><h3>JBLINK Footies — Client Web App</h3><p>Installable store for a Port Harcourt footwear brand: catalogue, cart and checkout, customer accounts, reviews, private admin, price editing and instant order alerts.</p><div class="work-tags"><span>E-commerce</span><span>Admin Dashboard</span><span>Order Alerts</span><span>PWA</span></div><a class="view-live" href="https://evansdevhq.github.io/jblink/" target="_blank" rel="noopener">Open JBLINK →</a></div></article>
+      <article class="work-card reveal" data-cat="client portal"><div class="work-thumb th-blue"><span class="live-badge">● LIVE</span><div>A-Z New Age Tutors<small>Learning Management System</small></div></div><div class="work-body"><h3>A-Z New Age Tutors LMS</h3><p>Multi-page learning platform with Admin, Tutor, Parent and Student dashboards, programmes, lessons, quizzes and a parent portal.</p><div class="work-tags"><span>LMS</span><span>4 Dashboards</span><span>Quizzes</span></div><a class="view-live" href="https://evansdevhq.github.io/az-new-age-tutors-lms/" target="_blank" rel="noopener">Open A-Z LMS →</a></div></article>
+      <article class="work-card reveal" data-cat="app"><div class="work-thumb th-gold"><span class="live-badge">● LIVE</span><div>GbeseBook<small>No Debt Forgotten</small></div></div><div class="work-body"><h3>GbeseBook — Trader Credit Book</h3><p>A digital credit book for Nigerian traders to record who owes, track part payments and send one-tap WhatsApp reminders. Records stay on the trader's phone.</p><div class="work-tags"><span>Fintech Tool</span><span>WhatsApp Reminders</span><span>Offline-first</span></div><a class="view-live" href="https://evansdevhq.github.io/gbesebook-app/" target="_blank" rel="noopener">Open GbeseBook →</a></div></article>
+      <article class="work-card reveal" data-cat="website"><div class="work-thumb th-orange"><span class="live-badge">● LIVE</span><div>Evansdev<small>Business Website &amp; Portfolio</small></div></div><div class="work-body"><h3>Evansdev — This Website</h3><p>My own multi-page business website: services, school portals, live portfolio, pricing guide, project estimator and WhatsApp contact. Fast and easy to tap on any phone.</p><div class="work-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>SEO</span></div><a class="view-live" href="https://evansdevhq.github.io/evansdev/" target="_blank" rel="noopener">Open Evansdev →</a></div></article>
+      <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-navy"><div>School Results Portal<small>Admin • Teacher • Student</small></div></div><div class="work-body"><h3>Complete Results Portal System</h3><p>The flagship system supplied to 24+ schools — score entry, automatic grading, broadsheets and online result checking.</p><div class="work-tags"><span>PHP</span><span>MySQL</span><span>Dashboards</span></div><a class="view-live" href="https://wa.me/2349039950429?text=Hello%20Evansdev%2C%20I%20need%20a%20school%20results%20portal." target="_blank" rel="noopener">Request a Portal →</a></div></article>
       <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-blue"><div>Student Result Checker<small>Online • Printable</small></div></div><div class="work-body"><h3>Online Result Checking</h3><p>Secure student logins to view and print term results from any phone — no queues, no travel to school.</p><div class="work-tags"><span>Student Login</span><span>Report Cards</span></div></div></article>
       <article class="work-card reveal" data-cat="portal"><div class="work-thumb th-green"><div>Teacher Score Entry<small>Marking Scheme Built In</small></div></div><div class="work-body"><h3>Teacher Marking Dashboard</h3><p>Class-by-class score entry with CA + exam structure, making marking faster and error-free.</p><div class="work-tags"><span>Score Entry</span><span>Broadsheets</span></div></div></article>
       <article class="work-card reveal" data-cat="website"><div class="work-thumb th-orange"><div>Business Website<small>Multi-Page • Animated</small></div></div><div class="work-body"><h3>Professional Business Websites</h3><p>Multi-page business sites with animated home screens, services, portfolio, pricing and contact pages — like this very website.</p><div class="work-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div></div></article>
@@ -782,28 +795,28 @@ footer.site a{color:#b9cdee;text-decoration:none;font-weight:600;font-size:.92re
 <main class="page" id="page-pricing">
   <section class="page-hero"><div class="wrap">
     <div class="crumb">HOME <b>/ PRICING</b></div>
-    <h1>Honest pricing, quoted before work starts</h1>
-    <p>Every project is quoted clearly based on its size. Use the guide below, then try the estimator for your project.</p>
+    <h1>Clear prices, choose your package</h1>
+    <p>Pick the package that fits your business. 50% deposit to start, 50% after you approve the finished work.</p>
   </div></section>
 
   <section class="section"><div class="wrap">
     <div class="price-grid">
-      <div class="price-card reveal"><h3>Starter Website</h3><p class="amt">Quote<small> / project</small></p><p class="desc">For new businesses that need a proper online presence fast.</p>
-        <ul><li>Up to 5 pages</li><li>Mobile-friendly custom design</li><li>WhatsApp button &amp; contact form</li><li>Basic SEO setup</li><li class="no">Blog / news section</li><li class="no">Online payments</li></ul>
-        <button class="btn btn-ghost" data-nav="contact">Request Quote</button></div>
-      <div class="price-card pop reveal"><span class="pop-tag">MOST POPULAR</span><h3>Business Website Pro</h3><p class="amt">Quote<small> / project</small></p><p class="desc">The full multi-page website — animated home screen, many layouts, room to grow.</p>
-        <ul><li>Up to 10 pages, multiple layouts</li><li>Animated home screen &amp; effects</li><li>Portfolio / gallery &amp; pricing pages</li><li>Blog / news section</li><li>SEO setup &amp; Google visibility basics</li><li class="no">Online payments / shop</li></ul>
-        <button class="btn btn-orange" data-nav="contact">Request Quote</button></div>
-      <div class="price-card reveal"><h3>School Results Portal</h3><p class="amt">Quote<small> / school</small></p><p class="desc">The complete portal system, configured for your school.</p>
-        <ul><li>Admin, Teacher &amp; Student dashboards</li><li>Score entry with your marking scheme</li><li>Automatic grades &amp; broadsheets</li><li>Online result checking &amp; printing</li><li>Staff training included</li><li>Public school website (add-on)</li></ul>
-        <button class="btn btn-blue" data-nav="contact">Request Quote</button></div>
+      <div class="price-card reveal"><h3>Starter Business Website</h3><p class="amt">₦30,000</p><p class="desc">One-page website for a new business that needs a proper online presence fast.</p>
+        <ul><li>One-page website</li><li>WhatsApp order button</li><li>Business information, services &amp; gallery</li><li>Mobile-friendly design</li><li class="no">Domain name not included</li></ul>
+        <button class="btn btn-ghost" data-nav="contact">Choose Starter</button></div>
+      <div class="price-card pop reveal"><span class="pop-tag">MOST POPULAR</span><h3>Business Website</h3><p class="amt">₦40,000</p><p class="desc">The full multi-page website — Home, About, Services, Gallery and Contact.</p>
+        <ul><li>Multi-page website</li><li>WhatsApp &amp; email buttons</li><li>Home, About, Services, Gallery &amp; Contact pages</li><li>Mobile-friendly design</li><li class="no">Domain name not included</li></ul>
+        <button class="btn btn-orange" data-nav="contact">Choose Business</button></div>
+      <div class="price-card reveal"><h3>School Results Portal</h3><p class="amt">₦100,000</p><p class="desc">The complete portal system, configured for your school.</p>
+        <ul><li>Admin, Teacher &amp; Student dashboards</li><li>Score entry with your marking scheme</li><li>Automatic grades &amp; broadsheets</li><li>Online result checking &amp; printing</li><li>Staff training included</li></ul>
+        <button class="btn btn-blue" data-nav="contact">Choose School Portal</button></div>
     </div>
-    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px" class="reveal">Prices depend on pages, features and content readiness — your exact quote comes before any payment, with no hidden charges.</p>
+    <p style="text-align:center;color:var(--muted);font-size:.95rem;margin-top:22px;line-height:1.9" class="reveal"><b style="color:var(--ink)">More packages:</b> Business Web App ₦75,000 · Web App + Domain ₦100,000 · Full Multifunctional Website ₦150,000 · LMS Portal ₦175,000<br><b style="color:var(--ink)">Add-ons:</b> Google Search Console setup ₦10,000 · Google Maps validation ₦5,000 · Domain name depends on the name you choose<br>50% deposit to start, 50% after approval. No hidden charges.</p>
 
     <div class="section-head reveal" style="margin-top:64px"><span class="chip orange">Compare</span><h2>What's included</h2></div>
     <div class="reveal" style="overflow:hidden;border-radius:16px">
     <table class="cmp"><thead><tr><th>Feature</th><th>Starter</th><th>Business Pro</th><th>School Portal</th></tr></thead><tbody>
-      <tr><td data-l="Feature"><b>Pages</b></td><td data-l="Starter">Up to 5</td><td data-l="Business Pro">Up to 10</td><td data-l="School Portal">Portal + dashboards</td></tr>
+      <tr><td data-l="Feature"><b>Pages</b></td><td data-l="Starter">One page</td><td data-l="Business Pro">Multi-page</td><td data-l="School Portal">Portal + dashboards</td></tr>
       <tr><td data-l="Feature"><b>Animated home screen</b></td><td data-l="Starter">Basic</td><td data-l="Business Pro">Full animation</td><td data-l="School Portal">Dashboard design</td></tr>
       <tr><td data-l="Feature"><b>WhatsApp &amp; forms</b></td><td data-l="Starter">✓ Included</td><td data-l="Business Pro">✓ Included</td><td data-l="School Portal">✓ Enquiry page</td></tr>
       <tr><td data-l="Feature"><b>User logins</b></td><td data-l="Starter">—</td><td data-l="Business Pro">—</td><td data-l="School Portal">✓ Admin / Teacher / Student</td></tr>
@@ -1034,7 +1047,7 @@ footer.site a{color:#b9cdee;text-decoration:none;font-weight:600;font-size:.92re
     wf.querySelectorAll("button").forEach(function(x){ x.classList.toggle("active",x===b); });
     var f=b.dataset.filter;
     document.querySelectorAll("#workGrid .work-card").forEach(function(card){
-      var show=(f==="all"||card.dataset.cat===f);
+      var show=(f==="all"||(" "+card.dataset.cat+" ").indexOf(" "+f+" ")>-1);
       card.style.display=show?"":"none"; if(show){ card.classList.add("in"); }
     });
   });
