@@ -100,9 +100,13 @@ function load(){try{return JSON.parse(localStorage.getItem('ssb_sites')||'[]')}c
 function save(s){localStorage.setItem('ssb_sites',JSON.stringify(s))}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'mysite'}
-async function sync(site){try{const r=await fetch(SB_URL+'/rest/v1/ssb_sites',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({slug:site.slug,name:site.name,type:site.type,subtype:site.subtype,owner_email:site.email,data:site})});return r.ok}catch(e){return false}}
-async function fetchRemote(slug){try{const r=await fetch(SB_URL+'/rest/v1/ssb_sites?slug=eq.'+encodeURIComponent(slug)+'&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)return null;const j=await r.json();return j[0]?.data||null}catch(e){return null}}
-
+function publicOnly(site){const c={...site};delete c.passHash;delete c.members;delete c.results;delete c.password;return c}
+async function rpc(fn,args){try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)return{ok:false,status:r.status};return{ok:true,data:await r.json().catch(()=>null)}}catch(e){return{ok:false}}}
+async function sync(site){const pw=sessionStorage.getItem('ssb_pw_'+site.slug);if(!pw)return false;
+ const r=await rpc('ssb_update_site',{p_slug:site.slug,p_password:pw,p_public_data:publicOnly(site),p_members:site.members||[],p_results:site.results||[]});
+ return r.ok&&r.data===true}
+async function fetchRemote(slug){const r=await rpc('ssb_get_public_site',{p_slug:slug});
+ if(!r.ok||!r.data)return null;const d=r.data;d.members=d.members||[];d.results=d.results||[];return d}
 
 const POSITIONS={'Ushering':['Head Usher','Assistant Head Usher','Usher','Protocol Officer'],'Media':['Media Head','Camera Operator','Sound Engineer','Livestream Operator','Photographer','Social Media Handler'],'Choir':['Choir Master','Assistant Choir Master','Lead Singer','Instrumentalist','Choir Member'],'Children Church':['Children Teacher','Assistant Teacher','Children Coordinator'],'Youth':['Youth President','Youth Secretary','Youth Member'],'Women Fellowship':['Women Leader','Assistant Leader','Secretary','Member'],'Men Fellowship':['Men Leader','Assistant Leader','Secretary','Member'],'Prayer':['Prayer Coordinator','Prayer Member'],'Evangelism':['Evangelism Head','Evangelist','Member'],'Welfare':['Welfare Head','Welfare Member'],'Protocol':['Protocol Head','Protocol Officer'],'Sanitation':['Sanitation Head','Member'],'Sales':['Sales Manager','Sales Representative','Cashier'],'Production':['Production Manager','Supervisor','Worker'],'Store':['Store Keeper','Assistant'],'Delivery':['Delivery Head','Rider','Driver'],'Customer Care':['Customer Care Head','Representative'],'Accounts':['Accountant','Cashier'],'Marketing':['Marketing Head','Marketer'],'Administration':['Principal','Vice Principal','Head Teacher','Secretary','Bursar'],'Examination Office':['Examination Officer','Assistant']};
 function positionsFor(d){return POSITIONS[d]||['Head','Assistant Head','Secretary','Member','Teacher','Student']}
@@ -193,19 +197,26 @@ function drawCreate(){const t=TYPES[W.type];
  app.innerHTML=`<div class="wrap" style="max-width:760px"><div class="steps">${[1,2,3].map(i=>`<i class="${W.step>=i?'on':''}"></i>`).join('')}</div>${body}</div>`;window.scrollTo(0,0)}
 async function finishCreate(){const g=id=>document.getElementById(id)?.value.trim()||'';
  W.name=g('name');W.email=g('email');W.phone=g('phone');W.city=g('city');W.about=g('about');W.beliefs=g('beliefs');W.colour=g('colour')||'#4f46e5';W.password=g('password');
- if(!W.name)return toast('Write the name first');if(W.password.length<4)return toast('Password must be at least 4 characters');
+ if(!W.name)return toast('Write the name first');if(W.password.length<6)return toast('Password must be at least 6 characters');
  let passport='';const f=document.getElementById('passport')?.files[0];
  if(f){if(f.size>900000)return toast('Passport picture is too big, use a smaller one');passport=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)})}
  const sites=load();let slug=slugify(W.name),base=slug,n=2;while(sites.some(s=>s.slug===slug))slug=base+'-'+(n++);
  const extra={};['profTitle','profSkills','profExp','profEdu','profServices','profProjects','profSocial','profAddress','churchPastor','churchServices','churchAddress','churchVision','style'].forEach(id=>extra[id]=g(id));
  const site={...extra,slug,name:W.name,type:W.type,subtype:W.custom||W.subtype,email:W.email,phone:W.phone,city:W.city,about:W.about,beliefs:W.beliefs,colour:W.colour,passport,
   passHash:await sha(W.password),departments:TYPES[W.type].dept.map(d=>({name:d,head:''})),members:[],announcements:[],products:[],results:[],created:new Date().toISOString()};
- sites.push(site);save(sites);sessionStorage.setItem('ssb_open',slug);
- const ok=await sync(site);
+ let ok=false,tries=0;
+ while(tries<8){const r=await rpc('ssb_create_site',{p_slug:slug,p_name:site.name,p_type:site.type,p_subtype:site.subtype,p_owner_email:site.email,p_password:W.password,p_public_data:publicOnly(site)});
+  if(r.ok&&r.data==='ok'){ok=true;break}
+  if(r.ok&&r.data==='taken'){slug=base+'-'+(++n);site.slug=slug;tries++;continue}
+  break}
+ sites.push(site);save(sites);sessionStorage.setItem('ssb_open',slug);sessionStorage.setItem('ssb_pw_'+slug,W.password);
  toast(ok?'Your website is created and saved online.':'Your website is created on this phone. Online saving will complete when the database is activated.');
  location.hash='#/site/'+slug}
 
-async function getSite(slug){let s=load().find(x=>x.slug===slug);if(!s){s=await fetchRemote(slug);if(s){const a=load();a.push(s);save(a)}}return s}
+async function getSite(slug){const local=load().find(x=>x.slug===slug);const remote=await fetchRemote(slug);
+ if(remote){if(local){remote.members=local.members||[];remote.results=local.results||[];remote.passHash=local.passHash}
+  const a=load().filter(x=>x.slug!==slug);a.push(remote);save(a);return remote}
+ return local}
 async function sitePage(slug){const s=await getSite(slug);if(!s){app.innerHTML=`<div class="wrap"><h2>Website not found</h2><p class="muted">Check the address, or create your own free website.</p><a class="btn" href="#/create">Create Free Website</a></div>`;return}
  const t=TYPES[s.type];
  app.innerHTML=`<div class="style-${esc((s.style||'Modern').toLowerCase())}"><section class="sitehero" style="background:linear-gradient(135deg,${esc(s.colour)},#1e1b4b)">
@@ -227,10 +238,11 @@ async function sitePage(slug){const s=await getSite(slug);if(!s){app.innerHTML=`
  ${s.phone?`<a class="btn" target="_blank" href="https://wa.me/${s.phone.replace(/\D/g,'').replace(/^0/,'234')}">Message on WhatsApp</a>`:''}
  <a class="btn ghost" href="#/dashboard/${s.slug}">Owner Dashboard</a></div>
  <p class="muted" style="text-align:center;margin-top:26px">Powered by <a href="#/">SaneSiteBuilder</a> — create your own free website.</p></div></div>`;window.scrollTo(0,0)}
-async function checkResult(slug){const s=await getSite(slug);const name=$('#rname').value.trim().toLowerCase();
- const rows=s.results.filter(r=>r.student.trim().toLowerCase()===name);
- $('#rout').innerHTML=rows.length?`<table><tr><th>Subject</th><th>Class</th><th>Score</th></tr>${rows.map(r=>`<tr><td>${esc(r.subject)}</td><td>${esc(r.cls)}</td><td><b>${esc(r.score)}</b></td></tr>`).join('')}</table>`:'<p class="muted">No result found for that exact name. Check the spelling or contact the school.</p>'}
-
+async function checkResult(slug){const name=$('#rname').value.trim();
+ const r=await rpc('ssb_check_result',{p_slug:slug,p_student:name});
+ let rows=(r.ok&&Array.isArray(r.data))?r.data:null;
+ if(!rows||!rows.length){const s=await getSite(slug);rows=s?s.results.filter(x=>x.student.trim().toLowerCase()===name.toLowerCase()):[]}
+ $('#rout').innerHTML=rows.length?`<table><tr><th>Subject</th><th>Class</th><th>Score</th></tr>${rows.map(x=>`<tr><td>${esc(x.subject)}</td><td>${esc(x.cls)}</td><td><b>${esc(x.score)}</b></td></tr>`).join('')}</table>`:'<p class="muted">No result found for that exact name. Check the spelling or contact the school.</p>'}
 function mysite(){const sites=load();
  app.innerHTML=`<div class="wrap"><h2>My Site</h2>${sites.length?`<div class="grid">${sites.map(s=>`<div class="card"><div class="icon">${TYPES[s.type].icon}</div><h3>${esc(s.name)}</h3><p class="muted">${esc(s.slug)}.sanesitebuilder.com.ng</p><a class="btn small" href="#/site/${s.slug}">View Website</a> <a class="btn small ghost" href="#/dashboard/${s.slug}">Dashboard</a></div>`).join('')}</div>`
  :`<p class="muted">No website on this phone yet.</p><a class="btn" href="#/create">Create Free Website</a>
@@ -269,8 +281,13 @@ async function dashboard(slug,tab){D.slug=slug;D.tab=tab||D.tab||'home';const s=
   <a class="btn" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello SaneSiteBuilder, I want my own domain for '+s.name+' ('+s.slug+')')}">Request My Domain</a></div>`;
  app.innerHTML=`<div class="wrap"><h2>${t.icon} ${esc(s.name)}</h2><p class="muted">${esc(s.slug)}.sanesitebuilder.com.ng</p>
  <div class="tabs">${tabs.map(([k,l])=>`<button class="${D.tab===k?'on':''}" onclick="dashboard('${slug}','${k}')">${l}</button>`).join('')}</div>${body}</div>`;window.scrollTo(0,0)}
-async function unlock(slug){const s=await getSite(slug);if(await sha($('#pw').value)===s.passHash){D.unlocked=true;sessionStorage.setItem('ssb_open',slug);dashboard(slug)}else toast('Wrong password')}
-async function mutate(fn,msg){const sites=load();const s=sites.find(x=>x.slug===D.slug);fn(s);save(sites);sync(s);toast(msg);dashboard(D.slug,D.tab)}
+async function unlock(slug){const pw=$('#pw').value;const r=await rpc('ssb_dashboard_login',{p_slug:slug,p_password:pw});
+ if(r.ok&&r.data&&!r.data.error){const s={...r.data.public_data,members:r.data.members||[],results:r.data.results||[]};
+  const a=load().filter(x=>x.slug!==slug);a.push(s);save(a);
+  D.unlocked=true;sessionStorage.setItem('ssb_open',slug);sessionStorage.setItem('ssb_pw_'+slug,pw);dashboard(slug);return}
+ if(r.ok&&r.data&&r.data.error==='locked'){toast('Too many wrong passwords. Wait 15 minutes and try again.');return}
+ const s=await getSite(slug);if(s&&s.passHash&&await sha(pw)===s.passHash){D.unlocked=true;sessionStorage.setItem('ssb_open',slug);sessionStorage.setItem('ssb_pw_'+slug,pw);dashboard(slug)}else toast('Wrong password')}
+async function mutate(fn,msg){const sites=load();const s=sites.find(x=>x.slug===D.slug);fn(s);save(sites);const ok=await sync(s);toast(ok?msg:msg+' (saved on this phone; online saving pending)');dashboard(D.slug,D.tab)}
 function addDept(){const n=$('#dname').value.trim();if(!n)return toast('Write department name');mutate(s=>s.departments.push({name:n,head:$('#dhead').value.trim()}),'Department added')}
 function setHead(i){const h=prompt('Head of department name');if(h===null)return;mutate(s=>s.departments[i].head=h.trim(),'Head saved')}
 function addMember(){const n=$('#mname').value.trim();if(!n)return toast('Write member name');mutate(s=>s.members.push({name:n,dept:$('#mdept').value,email:$('#memail')?.value.trim()||'',username:slugify($('#muser')?.value||n),position:$('#mpos')?.value.trim()||'',phone:$('#mphone').value.trim()}),'Member registered')}
@@ -286,12 +303,17 @@ async function joinPage(slug){const s=await getSite(slug);if(!s){app.innerHTML='
  <label>Department</label><select id="jdept" onchange="document.getElementById('jpos').innerHTML=positionsFor(this.value).map(p=>'<option>'+p+'</option>').join('')">${s.departments.map(d=>`<option>${esc(d.name)}</option>`).join('')}</select>
  <label>Position</label><select id="jpos">${positionsFor(s.departments[0]?.name||'').map(p=>`<option>${p}</option>`).join('')}</select>
  <label>Phone / WhatsApp</label><input id="jphone"><p><button class="btn" onclick="joinSite('${slug}')">Join Now</button></p></div></div>`}
-async function joinSite(slug){const sites=load();let s=sites.find(x=>x.slug===slug);if(!s){s=await fetchRemote(slug);if(s){sites.push(s)}}
- const name=$('#jname').value.trim(),email=$('#jemail').value.trim(),user=slugify($('#juser').value||name);
+async function joinSite(slug){const name=$('#jname').value.trim(),email=$('#jemail').value.trim(),user=slugify($('#juser').value||name);
  if(!name||!email.includes('@'))return toast('Write your name and a correct email');
+ const member={name,email,username:user,dept:$('#jdept').value,position:$('#jpos').value,phone:$('#jphone').value.trim()};
+ const r=await rpc('ssb_join_site',{p_slug:slug,p_name:name,p_email:email,p_username:user,p_dept:member.dept,p_position:member.position,p_phone:member.phone});
+ if(r.ok&&r.data==='already_joined')return toast('This email has already joined');
+ if(r.ok&&r.data==='ok'){toast('Welcome! You have joined.');location.hash='#/site/'+slug;return}
+ const sites=load();let s=sites.find(x=>x.slug===slug);if(!s){s=await fetchRemote(slug);if(s)sites.push(s)}
+ if(!s)return toast('Website not found');
  if(s.members.some(m=>(m.email||'').toLowerCase()===email.toLowerCase()))return toast('This email has already joined');
- s.members.push({name,email,username:user,dept:$('#jdept').value,position:$('#jpos').value,phone:$('#jphone').value.trim()});
- save(sites);const ok=await sync(s);toast(ok?'Welcome! You have joined '+s.name:'You have joined on this phone. Online saving completes when the database is activated.');
+ s.members.push(member);save(sites);
+ toast('You have joined on this phone. Online saving completes when the database is activated.');
  location.hash='#/site/'+slug}
 function inviteLink(slug){return location.origin+location.pathname+'#/join/'+slug}
 function copyInvite(slug){navigator.clipboard?.writeText(inviteLink(slug));toast('Invite link copied. Send it to members on WhatsApp.')}
@@ -336,7 +358,7 @@ async function buildCV(){const pf=document.getElementById('cvPassport')?.files[0
  <p class="noprint"><button class="btn" onclick="downloadCV('${esc(name)}')">Download CV</button> <button class="btn ghost" onclick="window.print()">Print / Save as PDF</button></p>`;
  document.getElementById('cvOut').innerHTML=html;
  const cvs=JSON.parse(localStorage.getItem('ssb_cvs')||'[]');cvs.push({name,title,template:CV.template,created:new Date().toISOString()});localStorage.setItem('ssb_cvs',JSON.stringify(cvs));
- fetch(SB_URL+'/rest/v1/ssb_cvs',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({name,title,template:CV.template,data:{summary:g('cvSummary'),skills:g('cvSkills')}})}).catch(()=>{});
+ rpc('ssb_save_cv',{p_name:name,p_title:title,p_template:CV.template,p_data:{summary:g('cvSummary'),skills:g('cvSkills')}});
  toast('Your CV is written. Download it below.');document.getElementById('cvOut').scrollIntoView()}
 function downloadCV(name){const doc='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+name+' CV</title></head><body>'+document.getElementById('cvDoc').outerHTML+'</body></html>';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download=name.replace(/\s+/g,'_')+'_CV.html';a.click();toast('CV downloaded. Open it and print to PDF if needed.')}
