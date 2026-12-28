@@ -31,6 +31,16 @@ img.passport{width:130px;height:130px;object-fit:cover;border-radius:50%;border:
 .aipanel.open{display:block}.aimsg{background:#eef2ff;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.5;font-size:14px}.aimsg.me{background:#fef3c7}
 .cvwrap{background:#fff;padding:28px;border:1px solid #ddd;line-height:1.55}.cvwrap h1{margin:0}.cvwrap h3{border-bottom:2px solid #4f46e5;padding-bottom:4px}
 .style-luxury .sitehero{letter-spacing:.02em}.style-bold .card{border-top:5px solid #f59e0b}.style-minimal .card{box-shadow:none}
+@keyframes heroShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero{background:linear-gradient(120deg,#14103a,#4f46e5,#7c3aed,#b45309,#4f46e5);background-size:300% 300%;animation:heroShift 14s ease infinite;position:relative;overflow:hidden}
+.hero h1,.hero p,.hero .btn{animation:rise .8s ease both}.hero p{animation-delay:.15s}
+.card{transition:transform .25s ease,box-shadow .25s ease;animation:rise .6s ease both}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(30,27,75,.16)}
+.btn{transition:transform .2s ease,filter .2s ease}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.icon{display:inline-block;animation:floaty 4s ease-in-out infinite}
+.sitehero{background-size:200% 200%}
 @media print{header,footer,.wa,.aibtn,.aipanel,.noprint{display:none!important}}
 @media(max-width:560px){nav{margin-left:0}.hero{padding:40px 16px}}
 </style></head><body>
@@ -92,7 +102,7 @@ function home(){app.innerHTML=`
 <p>Churches, schools, businesses, NGOs, committees, meetings and individuals — register free, put your name, and your own professional website is ready with departments, members and dashboard.</p>
 <a class="btn" href="#/create">Create My Free Website</a> <a class="btn alt" href="#/templates">See Templates</a></section>
 <div class="wrap"><h2>Who is it for?</h2><div class="grid">
-${Object.entries(TYPES).map(([k,v])=>`<div class="card"><div class="icon">${v.icon}</div><h3>${v.label}</h3><p class="muted">${{church:'Departments, heads, members, beliefs and announcements.',school:'Classes, teachers, positions and a result portal parents can check.',business:'Products, prices, shop and WhatsApp ordering.',ngo:'Programmes, volunteers, members and announcements.',committee:'Officers, members, meetings and contributions record.',portfolio:'Your passport, details, services and projects in one link.'}[k]}</p><a class="btn small ghost" href="#/create/${k}">Start as ${v.label}</a></div>`).join('')}
+${Object.entries(TYPES).map(([k,v])=>`<div class="card" style="cursor:pointer" onclick="location.hash='#/create/${k}'"><div class="icon">${v.icon}</div><h3>${v.label}</h3><p class="muted">${{church:'Departments, heads, members, beliefs and announcements.',school:'Classes, teachers, positions and a result portal parents can check.',business:'Products, prices, shop and WhatsApp ordering.',ngo:'Programmes, volunteers, members and announcements.',committee:'Officers, members, meetings and contributions record.',portfolio:'Your passport, details, services and projects in one link.'}[k]}</p><a class="btn small ghost" href="#/create/${k}">Start as ${v.label}</a></div>`).join('')}
 </div><h2 style="margin-top:38px">Professional CV Builder</h2><div class="card"><h3>ATS professional CV, written properly for you</h3><p class="muted">Fill your details, education, work experience, skills and credentials. Choose a template and download your CV ready for companies and jobs.</p><a class="btn" href="#/cv">Build My CV</a></div>
 <h2 style="margin-top:38px">How it works</h2><div class="grid">
 <div class="card"><h3>1. Register free</h3><p class="muted">Choose your type, write your name, and your free address is created under SaneSiteBuilder.</p></div>
@@ -244,10 +254,14 @@ async function joinSite(slug){const sites=load();let s=sites.find(x=>x.slug===sl
 function inviteLink(slug){return location.origin+location.pathname+'#/join/'+slug}
 function copyInvite(slug){navigator.clipboard?.writeText(inviteLink(slug));toast('Invite link copied. Send it to members on WhatsApp.')}
 
-let CV={template:'ATS Classic'};
+let CV={template:'ATS Classic',photo:true,passport:''};
 function cvPage(){app.innerHTML=`<div class="wrap" style="max-width:860px"><h2>Professional CV Builder</h2>
 <p class="muted">Fill every detail accurately. Sane Guide writing will polish your summary into proper ATS professional language. Choose a template, preview, then download.</p>
 <div class="card"><label>CV template</label><div class="chips">${['ATS Classic','Modern Professional','Executive','Creative'].map(t=>`<button class="chip ${CV.template===t?'on':''}" onclick="CV.template='${t}';cvPage()">${t}</button>`).join('')}</div>
+<label>Passport photograph on CV?</label><div class="chips">
+<button class="chip ${CV.photo?'on':''}" onclick="CV.photo=true;cvPage()">With Passport</button>
+<button class="chip ${!CV.photo?'on':''}" onclick="CV.photo=false;cvPage()">Without Passport</button></div>
+${CV.photo?'<label>Upload passport photograph</label><input id="cvPassport" type="file" accept="image/*">':'<p class="muted">No passport will appear on this CV. Many companies prefer this ATS style.</p>'}
 <label>Full name</label><input id="cvName"><label>Job title you are applying for</label><input id="cvTitle" placeholder="e.g. Social Media Manager">
 <label>Email</label><input id="cvEmail" type="email"><label>Phone / WhatsApp</label><input id="cvPhone"><label>City / State</label><input id="cvCity">
 <label>Professional summary (write roughly, we polish it)</label><textarea id="cvSummary" rows="3" placeholder="Your experience, strengths and what you can do for a company"></textarea>
@@ -262,12 +276,14 @@ function cvPage(){app.innerHTML=`<div class="wrap" style="max-width:860px"><h2>P
 function polish(t,title){t=(t||'').trim();if(!t)return 'Results-driven '+title+' with proven ability to deliver quality work, meet deadlines and support organisational growth.';
  t=t.replace(/\s+/g,' ');t=t.charAt(0).toUpperCase()+t.slice(1);if(!/[.!?]$/.test(t))t+='.';
  return t+' Recognised for professionalism, reliability, strong communication and a commitment to measurable results.'}
-function buildCV(){const g=id=>document.getElementById(id).value.trim();const name=g('cvName'),title=g('cvTitle')||'Professional';
+async function buildCV(){const pf=document.getElementById('cvPassport')?.files[0];
+ if(CV.photo&&pf){if(pf.size>900000)return toast('Passport picture is too big, use a smaller one');CV.passport=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(pf)})}
+ if(!CV.photo)CV.passport='';const g=id=>document.getElementById(id).value.trim();const name=g('cvName'),title=g('cvTitle')||'Professional';
  if(!name)return toast('Write your full name first');
  const lines=t=>t.split('\n').filter(Boolean).map(x=>'<li>'+esc(x.trim())+'</li>').join('');
  const accent={'ATS Classic':'#111827','Modern Professional':'#4f46e5','Executive':'#92400e','Creative':'#be185d'}[CV.template];
  const html=`<div class="cvwrap" id="cvDoc" style="font-family:${CV.template==='Executive'?'Georgia,serif':'Arial,sans-serif'}">
- <h1 style="color:${accent}">${esc(name)}</h1><p><b>${esc(title)}</b><br>${esc(g('cvEmail'))} ${g('cvPhone')?'| '+esc(g('cvPhone')):''} ${g('cvCity')?'| '+esc(g('cvCity')):''}<br>${esc(g('cvLinks'))}</p>
+ ${CV.photo&&CV.passport?`<img src="${CV.passport}" alt="Passport photograph" style="width:120px;height:140px;object-fit:cover;border-radius:10px;border:3px solid ${accent};float:right;margin:0 0 12px 16px">`:''}<h1 style="color:${accent}">${esc(name)}</h1><p><b>${esc(title)}</b><br>${esc(g('cvEmail'))} ${g('cvPhone')?'| '+esc(g('cvPhone')):''} ${g('cvCity')?'| '+esc(g('cvCity')):''}<br>${esc(g('cvLinks'))}</p>
  <h3 style="border-color:${accent}">Professional Summary</h3><p>${esc(polish(g('cvSummary'),title))}</p>
  <h3 style="border-color:${accent}">Work Experience</h3><ul>${lines(g('cvExp'))||'<li>Experience available on request.</li>'}</ul>
  <h3 style="border-color:${accent}">Education</h3><ul>${lines(g('cvEdu'))}</ul>
