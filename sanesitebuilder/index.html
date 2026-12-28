@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaneSiteBuilder — A Website for Every Organisation</title>
+<meta name="description" content="Churches, schools, businesses, NGOs, committees and individuals create a free professional website with departments, members, results, shop and announcements.">
+<meta property="og:title" content="SaneSiteBuilder"><meta property="og:description" content="Create a free website for your church, school, business, NGO, committee or portfolio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e1b4b'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%23f59e0b' font-family='Arial' font-weight='bold'>S</text></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17142b;background:#f7f7fb}
+a{color:#4f46e5;text-decoration:none}header{position:sticky;top:0;z-index:20;background:#1e1b4b;color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:#fff}.logo span{color:#f59e0b}nav{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}nav a{color:#e0e7ff;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(135deg,#1e1b4b,#4f46e5 60%,#7c3aed);color:#fff;padding:56px 20px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 12px}.hero p{max-width:720px;margin:0 auto 22px;color:#e0e7ff;font-size:17px;line-height:1.55}
+.btn{display:inline-block;background:#f59e0b;color:#1e1b4b;font-weight:800;padding:13px 24px;border-radius:12px;border:0;cursor:pointer;font-size:15px}
+.btn.alt{background:#fff;color:#3730a3}.btn.ghost{background:#eef2ff;color:#3730a3}.btn.small{padding:8px 14px;font-size:13px}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 16px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e5e7f5;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(30,27,75,.05)}
+.card h3{margin:6px 0}.icon{font-size:34px}h2{font-size:26px}.muted{color:#5b5878;line-height:1.55}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 5px}input,select,textarea{width:100%;padding:12px;border:1.5px solid #d6d8ee;border-radius:10px;font-size:15px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{border:1.5px solid #c7c9ec;background:#fff;padding:8px 13px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px}
+.chip.on{background:#4f46e5;color:#fff;border-color:#4f46e5}.steps{display:flex;gap:6px;margin:14px 0}.steps i{flex:1;height:6px;border-radius:3px;background:#ddd}.steps i.on{background:#f59e0b}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tabs button{border:1.5px solid #c7c9ec;background:#fff;padding:9px 15px;border-radius:999px;font-weight:700;cursor:pointer}.tabs button.on{background:#1e1b4b;color:#fff}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:13px 20px;border-radius:12px;z-index:50;display:none;max-width:92vw;text-align:center}
+.wa{position:fixed;right:16px;bottom:16px;background:#22c55e;color:#fff;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:30}
+footer{background:#1e1b4b;color:#c7d2fe;padding:28px 16px;text-align:center;font-size:14px;line-height:1.7}
+.sitehero{color:#fff;padding:48px 20px;text-align:center}.price{font-size:30px;font-weight:800;color:#3730a3}
+img.passport{width:130px;height:130px;object-fit:cover;border-radius:50%;border:4px solid #f59e0b}
+@media(max-width:560px){nav{margin-left:0}.hero{padding:40px 16px}}
+</style></head><body>
+<header><a class="logo" href="#/">Sane<span>SiteBuilder</span></a>
+<nav><a href="#/">Home</a><a href="#/templates">Templates</a><a href="#/create">Create Website</a><a href="#/mysite">My Site</a><a href="#/pricing">Pricing &amp; Domain</a><a href="#/help">Help</a></nav></header>
+<main id="app"></main>
+<a class="wa" href="https://wa.me/2349039950429?text=Hello%20SaneSiteBuilder%20customer%20care%2C%20I%20need%20help%20with%20my%20website." target="_blank" rel="noopener">WhatsApp Customer Care</a>
+<div class="toast" id="toast"></div>
+<footer>SaneSiteBuilder — a website for every organisation.<br>Customer care WhatsApp: <a style="color:#fbbf24" href="https://wa.me/2349039950429">+234 903 995 0429</a><br>Free to start. Custom domain and upgrades available.</footer>
+<script>
+const WA='2349039950429';
+const SB_URL='https://ghgcrsjwpsywqwxfbhvx.supabase.co';
+const SB_KEY='sb_publishable_wmYuAVl6Eq8c0E2JdQ9UlA_oXYvO4In';
+const TYPES={
+ church:{label:'Church',icon:'⛪',sub:['Catholic','Anglican','Baptist','Methodist','Presbyterian','Pentecostal','Redeemed Christian Church of God','Winners Chapel','Christ Embassy','Deeper Life','Assemblies of God','The Apostolic Church','Cherubim and Seraphim','Celestial Church of Christ','Seventh-day Adventist','Jehovah Witness','Other / Write our own'],
+  dept:['Choir','Ushering','Children Church','Youth','Women Fellowship','Men Fellowship','Media','Prayer','Evangelism','Welfare','Protocol','Sanitation']},
+ school:{label:'School',icon:'🏫',sub:['Nursery School','Primary School','Secondary School','Private School','Government School','University','Polytechnic','College of Education','Vocational School','Other / Write our own'],
+  dept:['Nursery','Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6','JSS 1','JSS 2','JSS 3','SS 1','SS 2','SS 3','Science','Arts','Commercial','Administration','Examination Office']},
+ business:{label:'Business',icon:'🏪',sub:['Manufacturer','Retail Shop','Wholesale','Fashion and Tailoring','Food and Restaurant','Bakery','Salon and Beauty','Phone and Electronics','Building Materials','Furniture','Printing and Graphics','Logistics and Delivery','Real Estate','Pharmacy','Hotel and Events','Other / Write our own'],
+  dept:['Sales','Production','Store','Delivery','Customer Care','Accounts','Marketing']},
+ ngo:{label:'NGO / Foundation',icon:'🤝',sub:['Charity Foundation','Community Development','Health Outreach','Education Support','Women Empowerment','Youth Development','Religious Charity','Other / Write our own'],
+  dept:['Programmes','Volunteers','Fundraising','Media','Finance','Field Team']},
+ committee:{label:'Committee / Meeting',icon:'👥',sub:['Wedding Committee','Burial Committee','Family Meeting','Town Union','Age Grade','Old Students Association','Cooperative Society','Estate Association','Other / Write our own'],
+  dept:['Chairman','Secretary','Treasurer','Welfare','Publicity','Planning']},
+ portfolio:{label:'Personal Portfolio',icon:'🧑‍💼',sub:['Web Developer','Designer','Photographer','Teacher','Musician','Writer','Engineer','Health Worker','Other / Write our own'],
+  dept:['About Me','Services','Projects','Testimonials','Contact']}
+};
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3600)}
+function load(){try{return JSON.parse(localStorage.getItem('ssb_sites')||'[]')}catch(e){return[]}}
+function save(s){localStorage.setItem('ssb_sites',JSON.stringify(s))}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'mysite'}
+async function sync(site){try{const r=await fetch(SB_URL+'/rest/v1/ssb_sites',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({slug:site.slug,name:site.name,type:site.type,subtype:site.subtype,owner_email:site.email,data:site})});return r.ok}catch(e){return false}}
+async function fetchRemote(slug){try{const r=await fetch(SB_URL+'/rest/v1/ssb_sites?slug=eq.'+encodeURIComponent(slug)+'&select=data',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)return null;const j=await r.json();return j[0]?.data||null}catch(e){return null}}
+
+function home(){app.innerHTML=`
+<section class="hero"><h1>Every organisation deserves a website.</h1>
+<p>Churches, schools, businesses, NGOs, committees, meetings and individuals — register free, put your name, and your own professional website is ready with departments, members and dashboard.</p>
+<a class="btn" href="#/create">Create My Free Website</a> <a class="btn alt" href="#/templates">See Templates</a></section>
+<div class="wrap"><h2>Who is it for?</h2><div class="grid">
+${Object.entries(TYPES).map(([k,v])=>`<div class="card"><div class="icon">${v.icon}</div><h3>${v.label}</h3><p class="muted">${{church:'Departments, heads, members, beliefs and announcements.',school:'Classes, teachers, positions and a result portal parents can check.',business:'Products, prices, shop and WhatsApp ordering.',ngo:'Programmes, volunteers, members and announcements.',committee:'Officers, members, meetings and contributions record.',portfolio:'Your passport, details, services and projects in one link.'}[k]}</p><a class="btn small ghost" href="#/create/${k}">Start as ${v.label}</a></div>`).join('')}
+</div><h2 style="margin-top:38px">How it works</h2><div class="grid">
+<div class="card"><h3>1. Register free</h3><p class="muted">Choose your type, write your name, and your free address is created under SaneSiteBuilder.</p></div>
+<div class="card"><h3>2. It becomes yours</h3><p class="muted">Departments, classes or services appear ready-made. Add heads, members, products or results from your dashboard.</p></div>
+<div class="card"><h3>3. Grow and upgrade</h3><p class="muted">Share your link everywhere. When you are ready, connect your own domain name like yourname.com.ng.</p></div>
+</div></div>`}
+
+function templates(){app.innerHTML=`<div class="wrap"><h2>Templates</h2><p class="muted">Every template is customised with your own name, colours and departments. There is a custom space to write your own type if yours is not listed.</p><div class="grid">
+${Object.entries(TYPES).map(([k,v])=>`<div class="card"><div class="icon">${v.icon}</div><h3>${v.label}</h3><p class="muted">${v.sub.slice(0,6).join(' · ')} …</p><p class="muted"><b>Departments:</b> ${v.dept.slice(0,6).join(', ')} …</p><a class="btn small" href="#/create/${k}">Use ${v.label} Template</a></div>`).join('')}
+</div></div>`}
+
+let W={};
+function create(type){W={step:1,type:type||'',subtype:'',custom:'',name:'',email:'',phone:'',city:'',about:'',beliefs:'',colour:'#4f46e5',password:''};drawCreate()}
+function drawCreate(){const t=TYPES[W.type];
+ let body='';
+ if(W.step===1)body=`<h2>What are you creating?</h2><div class="grid">${Object.entries(TYPES).map(([k,v])=>`<div class="card" style="cursor:pointer;${W.type===k?'border:2px solid #f59e0b':''}" onclick="W.type='${k}';W.subtype='';drawCreate()"><div class="icon">${v.icon}</div><h3>${v.label}</h3></div>`).join('')}</div>
+ <p style="margin-top:18px"><button class="btn" onclick="if(!W.type)return toast('Choose one first');W.step=2;drawCreate()">Continue</button></p>`;
+ if(W.step===2)body=`<h2>${t.label} — which kind?</h2><div class="chips">${t.sub.map(s=>`<button class="chip ${W.subtype===s?'on':''}" onclick="W.subtype='${s.replace(/'/g,"\\'")}';drawCreate()">${s}</button>`).join('')}</div>
+ ${W.subtype.startsWith('Other')?`<label>Write your own</label><input id="custom" value="${esc(W.custom)}" placeholder="Type your own kind">`:''}
+ <p style="margin-top:18px"><button class="btn ghost" onclick="W.step=1;drawCreate()">Back</button> <button class="btn" onclick="W.custom=document.getElementById('custom')?.value||'';if(!W.subtype)return toast('Choose one');W.step=3;drawCreate()">Continue</button></p>`;
+ if(W.step===3)body=`<h2>Your details</h2>
+ <label>${W.type==='portfolio'?'Your full name':'Organisation name'}</label><input id="name" value="${esc(W.name)}" placeholder="${W.type==='church'?'e.g. Baptist Church, Igwuruta':W.type==='school'?'e.g. Bright Future Academy':'Type the name'}" oninput="document.getElementById('addr').textContent=slugify(this.value)+'.sanesitebuilder.com.ng'">
+ <p class="muted">Your free address: <b id="addr">${slugify(W.name||'yourname')}.sanesitebuilder.com.ng</b></p>
+ <label>Email</label><input id="email" type="email" value="${esc(W.email)}" placeholder="you@example.com">
+ <label>Phone / WhatsApp</label><input id="phone" value="${esc(W.phone)}" placeholder="0803 000 0000">
+ <label>City / State</label><input id="city" value="${esc(W.city)}" placeholder="Port Harcourt, Rivers State">
+ <label>About ${W.type==='portfolio'?'you':'your organisation'}</label><textarea id="about" rows="3" placeholder="Write a short introduction">${esc(W.about)}</textarea>
+ ${W.type==='church'?`<label>Beliefs / Statement of faith</label><textarea id="beliefs" rows="3" placeholder="Write what your church believes">${esc(W.beliefs)}</textarea>`:''}
+ ${W.type==='portfolio'?`<label>Your passport photograph</label><input id="passport" type="file" accept="image/*">`:''}
+ <label>Website colour</label><input id="colour" type="color" value="${W.colour}" style="height:48px;padding:4px">
+ <label>Create dashboard password</label><input id="password" type="password" placeholder="Keep this safe — it opens your dashboard">
+ <p style="margin-top:18px"><button class="btn ghost" onclick="W.step=2;drawCreate()">Back</button> <button class="btn" onclick="finishCreate()">Create My Website Free</button></p>`;
+ app.innerHTML=`<div class="wrap" style="max-width:760px"><div class="steps">${[1,2,3].map(i=>`<i class="${W.step>=i?'on':''}"></i>`).join('')}</div>${body}</div>`;window.scrollTo(0,0)}
+async function finishCreate(){const g=id=>document.getElementById(id)?.value.trim()||'';
+ W.name=g('name');W.email=g('email');W.phone=g('phone');W.city=g('city');W.about=g('about');W.beliefs=g('beliefs');W.colour=g('colour')||'#4f46e5';W.password=g('password');
+ if(!W.name)return toast('Write the name first');if(W.password.length<4)return toast('Password must be at least 4 characters');
+ let passport='';const f=document.getElementById('passport')?.files[0];
+ if(f){if(f.size>900000)return toast('Passport picture is too big, use a smaller one');passport=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)})}
+ const sites=load();let slug=slugify(W.name),base=slug,n=2;while(sites.some(s=>s.slug===slug))slug=base+'-'+(n++);
+ const site={slug,name:W.name,type:W.type,subtype:W.custom||W.subtype,email:W.email,phone:W.phone,city:W.city,about:W.about,beliefs:W.beliefs,colour:W.colour,passport,
+  passHash:await sha(W.password),departments:TYPES[W.type].dept.map(d=>({name:d,head:''})),members:[],announcements:[],products:[],results:[],created:new Date().toISOString()};
+ sites.push(site);save(sites);sessionStorage.setItem('ssb_open',slug);
+ const ok=await sync(site);
+ toast(ok?'Your website is created and saved online.':'Your website is created on this phone. Online saving will complete when the database is activated.');
+ location.hash='#/site/'+slug}
+
+async function getSite(slug){let s=load().find(x=>x.slug===slug);if(!s){s=await fetchRemote(slug);if(s){const a=load();a.push(s);save(a)}}return s}
+async function sitePage(slug){const s=await getSite(slug);if(!s){app.innerHTML=`<div class="wrap"><h2>Website not found</h2><p class="muted">Check the address, or create your own free website.</p><a class="btn" href="#/create">Create Free Website</a></div>`;return}
+ const t=TYPES[s.type];
+ app.innerHTML=`<section class="sitehero" style="background:linear-gradient(135deg,${esc(s.colour)},#1e1b4b)">
+ ${s.passport?`<img class="passport" src="${s.passport}" alt="">`:`<div style="font-size:52px">${t.icon}</div>`}
+ <h1 style="margin:8px 0">${esc(s.name)}</h1><p>${esc(s.subtype)}${s.city?' · '+esc(s.city):''}</p>
+ <p style="opacity:.85">${esc(s.slug)}.sanesitebuilder.com.ng</p></section>
+ <div class="wrap">
+ ${s.about?`<div class="card"><h3>About</h3><p class="muted">${esc(s.about)}</p></div>`:''}
+ ${s.beliefs?`<div class="card" style="margin-top:14px"><h3>Our Beliefs</h3><p class="muted">${esc(s.beliefs)}</p></div>`:''}
+ <h2>${s.type==='school'?'Classes & Departments':s.type==='portfolio'?'Services':'Departments'}</h2>
+ <div class="grid">${s.departments.map(d=>`<div class="card"><h3>${esc(d.name)}</h3><p class="muted">${d.head?'Head: '+esc(d.head):'Head to be announced'}</p></div>`).join('')}</div>
+ ${s.products.length?`<h2>Shop</h2><div class="grid">${s.products.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p class="muted">${esc(p.desc||'')}</p><a class="btn small" target="_blank" href="https://wa.me/${(s.phone||WA).replace(/\D/g,'').replace(/^0/,'234')}?text=${encodeURIComponent('Hello '+s.name+', I want to order '+p.name)}">Order on WhatsApp</a></div>`).join('')}</div>`:''}
+ ${s.type==='school'?`<h2>Check Result</h2><div class="card"><label>Student full name</label><input id="rname" placeholder="Type the exact full name"><p><button class="btn" onclick="checkResult('${s.slug}')">Check Result</button></p><div id="rout"></div></div>`:''}
+ ${s.announcements.length?`<h2>Announcements</h2>${s.announcements.slice().reverse().map(a=>`<div class="card" style="margin-bottom:10px"><h3>${esc(a.title)}</h3><p class="muted">${esc(a.body)}</p></div>`).join('')}`:''}
+ <h2>Contact</h2><div class="card"><p class="muted">${s.phone?'Phone / WhatsApp: '+esc(s.phone)+'<br>':''}${s.email?'Email: '+esc(s.email)+'<br>':''}${esc(s.city)}</p>
+ ${s.phone?`<a class="btn" target="_blank" href="https://wa.me/${s.phone.replace(/\D/g,'').replace(/^0/,'234')}">Message on WhatsApp</a>`:''}
+ <a class="btn ghost" href="#/dashboard/${s.slug}">Owner Dashboard</a></div>
+ <p class="muted" style="text-align:center;margin-top:26px">Powered by <a href="#/">SaneSiteBuilder</a> — create your own free website.</p></div>`;window.scrollTo(0,0)}
+async function checkResult(slug){const s=await getSite(slug);const name=$('#rname').value.trim().toLowerCase();
+ const rows=s.results.filter(r=>r.student.trim().toLowerCase()===name);
+ $('#rout').innerHTML=rows.length?`<table><tr><th>Subject</th><th>Class</th><th>Score</th></tr>${rows.map(r=>`<tr><td>${esc(r.subject)}</td><td>${esc(r.cls)}</td><td><b>${esc(r.score)}</b></td></tr>`).join('')}</table>`:'<p class="muted">No result found for that exact name. Check the spelling or contact the school.</p>'}
+
+function mysite(){const sites=load();
+ app.innerHTML=`<div class="wrap"><h2>My Site</h2>${sites.length?`<div class="grid">${sites.map(s=>`<div class="card"><div class="icon">${TYPES[s.type].icon}</div><h3>${esc(s.name)}</h3><p class="muted">${esc(s.slug)}.sanesitebuilder.com.ng</p><a class="btn small" href="#/site/${s.slug}">View Website</a> <a class="btn small ghost" href="#/dashboard/${s.slug}">Dashboard</a></div>`).join('')}</div>`
+ :`<p class="muted">No website on this phone yet.</p><a class="btn" href="#/create">Create Free Website</a>
+ <div class="card" style="margin-top:18px"><h3>Open an existing website</h3><label>Website address name</label><input id="openSlug" placeholder="e.g. baptist-church"><p><button class="btn ghost" onclick="location.hash='#/site/'+slugify(document.getElementById('openSlug').value)">Open Website</button></p></div>`}</div>`}
+
+let D={slug:'',tab:'home',unlocked:false};
+async function dashboard(slug,tab){D.slug=slug;D.tab=tab||D.tab||'home';const s=await getSite(slug);
+ if(!s){app.innerHTML='<div class="wrap"><h2>Website not found</h2></div>';return}
+ if(!D.unlocked&&sessionStorage.getItem('ssb_open')!==slug){
+  app.innerHTML=`<div class="wrap" style="max-width:480px"><h2>${esc(s.name)} Dashboard</h2><div class="card"><label>Dashboard password</label><input id="pw" type="password"><p><button class="btn" onclick="unlock('${slug}')">Open Dashboard</button></p></div></div>`;return}
+ D.unlocked=true;const t=TYPES[s.type];let body='';
+ const tabs=[['home','Home'],['dept','Departments'],['members',s.type==='school'?'Teachers & Students':'Members'],['announce','Announcements']];
+ if(s.type==='business')tabs.push(['shop','Shop']);if(s.type==='school')tabs.push(['results','Results']);tabs.push(['settings','Settings & Domain']);
+ if(D.tab==='home')body=`<div class="grid">
+  <div class="card"><h3>${s.departments.length}</h3><p class="muted">Departments</p></div>
+  <div class="card"><h3>${s.members.length}</h3><p class="muted">Members registered</p></div>
+  <div class="card"><h3>${s.announcements.length}</h3><p class="muted">Announcements</p></div>
+  <div class="card"><h3>Your address</h3><p class="muted">${esc(s.slug)}.sanesitebuilder.com.ng</p><a class="btn small" href="#/site/${s.slug}">View Public Website</a></div></div>
+  <p class="muted">Share your address on WhatsApp and Facebook so members and customers can find you. Your register is built to carry 1,000+ members as you grow.</p>`;
+ if(D.tab==='dept')body=`<div class="card"><h3>Add department</h3><label>Name</label><input id="dname"><label>Head of department</label><input id="dhead"><p><button class="btn" onclick="addDept()">Add Department</button></p></div>
+  <table style="margin-top:14px"><tr><th>Department</th><th>Head</th><th></th></tr>${s.departments.map((d,i)=>`<tr><td>${esc(d.name)}</td><td>${esc(d.head||'—')}</td><td><button class="btn small ghost" onclick="setHead(${i})">Set Head</button></td></tr>`).join('')}</table>`;
+ if(D.tab==='members')body=`<div class="card"><h3>Register member</h3><label>Full name</label><input id="mname"><label>Department / Class</label><select id="mdept">${s.departments.map(d=>`<option>${esc(d.name)}</option>`).join('')}</select><label>Phone</label><input id="mphone"><p><button class="btn" onclick="addMember()">Register Member</button></p></div>
+  <table style="margin-top:14px"><tr><th>Name</th><th>Department</th><th>Phone</th></tr>${s.members.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.dept)}</td><td>${esc(m.phone||'')}</td></tr>`).join('')||'<tr><td colspan="3">No members yet.</td></tr>'}</table>`;
+ if(D.tab==='announce')body=`<div class="card"><h3>Publish announcement</h3><label>Title</label><input id="atitle"><label>Message</label><textarea id="abody" rows="3"></textarea><p><button class="btn" onclick="addAnnounce()">Publish</button></p></div>
+  ${s.announcements.slice().reverse().map(a=>`<div class="card" style="margin-top:10px"><h3>${esc(a.title)}</h3><p class="muted">${esc(a.body)}</p></div>`).join('')}`;
+ if(D.tab==='shop')body=`<div class="card"><h3>Add product</h3><label>Product name</label><input id="pname"><label>Price (₦)</label><input id="pprice" type="number"><label>Description</label><input id="pdesc"><p><button class="btn" onclick="addProduct()">Add Product</button></p></div>
+  <div class="grid" style="margin-top:14px">${s.products.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p class="muted">${esc(p.desc||'')}</p></div>`).join('')}</div>`;
+ if(D.tab==='results')body=`<div class="card"><h3>Record result</h3><label>Student full name</label><input id="sname"><label>Class</label><select id="scls">${s.departments.map(d=>`<option>${esc(d.name)}</option>`).join('')}</select><label>Subject</label><input id="ssub"><label>Score</label><input id="sscore" type="number"><p><button class="btn" onclick="addResult()">Save Result</button></p></div>
+  <table style="margin-top:14px"><tr><th>Student</th><th>Class</th><th>Subject</th><th>Score</th></tr>${s.results.map(r=>`<tr><td>${esc(r.student)}</td><td>${esc(r.cls)}</td><td>${esc(r.subject)}</td><td>${esc(r.score)}</td></tr>`).join('')||'<tr><td colspan="4">No results yet.</td></tr>'}</table>`;
+ if(D.tab==='settings')body=`<div class="card"><h3>Website settings</h3><label>About</label><textarea id="setAbout" rows="3">${esc(s.about)}</textarea>
+  ${s.type==='church'?`<label>Beliefs</label><textarea id="setBeliefs" rows="3">${esc(s.beliefs)}</textarea>`:''}
+  <label>Colour</label><input id="setColour" type="color" value="${esc(s.colour)}" style="height:48px;padding:4px">
+  <p><button class="btn" onclick="saveSettings()">Save Settings</button></p></div>
+  <div class="card" style="margin-top:14px"><h3>Your own domain</h3><p class="muted">Free address: <b>${esc(s.slug)}.sanesitebuilder.com.ng</b><br>Upgrade to your own name, for example <b>${esc(s.slug)}.com.ng</b>. Message customer care and we will connect it for you.</p>
+  <a class="btn" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello SaneSiteBuilder, I want my own domain for '+s.name+' ('+s.slug+')')}">Request My Domain</a></div>`;
+ app.innerHTML=`<div class="wrap"><h2>${t.icon} ${esc(s.name)}</h2><p class="muted">${esc(s.slug)}.sanesitebuilder.com.ng</p>
+ <div class="tabs">${tabs.map(([k,l])=>`<button class="${D.tab===k?'on':''}" onclick="dashboard('${slug}','${k}')">${l}</button>`).join('')}</div>${body}</div>`;window.scrollTo(0,0)}
+async function unlock(slug){const s=await getSite(slug);if(await sha($('#pw').value)===s.passHash){D.unlocked=true;sessionStorage.setItem('ssb_open',slug);dashboard(slug)}else toast('Wrong password')}
+async function mutate(fn,msg){const sites=load();const s=sites.find(x=>x.slug===D.slug);fn(s);save(sites);sync(s);toast(msg);dashboard(D.slug,D.tab)}
+function addDept(){const n=$('#dname').value.trim();if(!n)return toast('Write department name');mutate(s=>s.departments.push({name:n,head:$('#dhead').value.trim()}),'Department added')}
+function setHead(i){const h=prompt('Head of department name');if(h===null)return;mutate(s=>s.departments[i].head=h.trim(),'Head saved')}
+function addMember(){const n=$('#mname').value.trim();if(!n)return toast('Write member name');mutate(s=>s.members.push({name:n,dept:$('#mdept').value,phone:$('#mphone').value.trim()}),'Member registered')}
+function addAnnounce(){const t=$('#atitle').value.trim();if(!t)return toast('Write a title');mutate(s=>s.announcements.push({title:t,body:$('#abody').value.trim()}),'Announcement published')}
+function addProduct(){const n=$('#pname').value.trim();if(!n)return toast('Write product name');mutate(s=>s.products.push({name:n,price:$('#pprice').value||0,desc:$('#pdesc').value.trim()}),'Product added')}
+function addResult(){const n=$('#sname').value.trim();if(!n)return toast('Write student name');mutate(s=>s.results.push({student:n,cls:$('#scls').value,subject:$('#ssub').value.trim(),score:$('#sscore').value}),'Result saved')}
+function saveSettings(){mutate(s=>{s.about=$('#setAbout').value;s.colour=$('#setColour').value;const b=$('#setBeliefs');if(b)s.beliefs=b.value},'Settings saved')}
+
+function pricing(){app.innerHTML=`<div class="wrap"><h2>Pricing &amp; Domain</h2><div class="grid">
+<div class="card"><h3>Free</h3><p class="price">₦0</p><p class="muted">Your website, free address under SaneSiteBuilder, departments, members, announcements, shop or result portal.</p><a class="btn" href="#/create">Start Free</a></div>
+<div class="card"><h3>Your Own Domain</h3><p class="muted">Connect your own name like <b>yourname.com.ng</b> so your website carries only your name. Message customer care for the current domain price and connection.</p><a class="btn" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello SaneSiteBuilder, I want my own domain name')}">Ask on WhatsApp</a></div>
+<div class="card"><h3>Upgrade</h3><p class="muted">More storage, custom email, online payment and advanced features as your organisation grows.</p><a class="btn ghost" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello SaneSiteBuilder, I want to upgrade my website')}">Talk to Customer Care</a></div>
+</div></div>`}
+function help(){app.innerHTML=`<div class="wrap" style="max-width:760px"><h2>Help</h2>
+<div class="card"><h3>How do I create my website?</h3><p class="muted">Tap Create Website, choose Church, School, Business, NGO, Committee or Portfolio, write your name and set a dashboard password. Your website is ready immediately.</p></div>
+<div class="card" style="margin-top:12px"><h3>How do members join?</h3><p class="muted">Open your dashboard, go to Members, and register each person under their department or class. Share your website address so everyone can see announcements.</p></div>
+<div class="card" style="margin-top:12px"><h3>How do parents check results?</h3><p class="muted">The school records results in the dashboard. Parents open the school website and type the student exact full name under Check Result.</p></div>
+<div class="card" style="margin-top:12px"><h3>Customer care</h3><p class="muted">WhatsApp: +234 903 995 0429</p><a class="btn" target="_blank" href="https://wa.me/${WA}">Chat on WhatsApp</a></div></div>`}
+
+function route(){const h=location.hash.replace(/^#\/?/,'');const p=h.split('/');
+ if(!h)home();else if(p[0]==='templates')templates();else if(p[0]==='create')create(p[1]);
+ else if(p[0]==='mysite')mysite();else if(p[0]==='site')sitePage(p[1]);
+ else if(p[0]==='dashboard')dashboard(p[1]);else if(p[0]==='pricing')pricing();else if(p[0]==='help')help();else home()}
+addEventListener('hashchange',route);route();
+</script></body></html>
